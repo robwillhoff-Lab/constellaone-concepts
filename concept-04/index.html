@@ -9,29 +9,54 @@
 <title>ConstellaOne concept · Sick L E D Car Stereo · Colorado Springs</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font:1rem/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-wrap:anywhere}
-body{--paper:#101820;--ink:#f6f8f9;--muted:#c4d0d8;--detail:#76e7d6;--accent:#ff835e;--strong:#101820;--panel:#1c2b39;--line:#415364;--radius:8px;--face:system-ui,sans-serif}h1,h2{font-weight:850}.brand{letter-spacing:-.04em}
-aside{background:#223543;color:white;text-align:center;font-size:.875rem;padding:.65rem 1rem}
-.wrap{width:min(90%,1120px);margin:auto}header,footer,nav,.quick,.closing,.action,.brand{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.9rem}
-header,footer{padding:1.3rem 0}header{border-bottom:1px solid var(--line)}.brand{font-size:clamp(1.25rem,3vw,1.6rem);font-weight:800;line-height:1.15;flex-wrap:nowrap;gap:.6rem}
-.brand svg{width:32px;flex:none}nav{column-gap:1.5rem;font-size:.95rem}a{color:inherit;font-weight:680;text-underline-offset:5px;display:inline-flex;min-height:44px;align-items:center}
-a:focus-visible{outline:3px solid var(--detail);outline-offset:5px}a:hover{text-decoration-thickness:3px}
-.skip{position:absolute;left:1rem;top:-12rem;background:var(--paper);padding:.7rem}.skip:focus{top:1rem}
-.hero,.grid{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:2rem}
-.hero{padding:clamp(2rem,5vw,4.7rem) 0}.hero svg{display:block;width:100%;height:auto}
-.tag,.num{color:var(--detail);font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-h1,h2,h3,p{margin:0}h1,h2{font-family:var(--face);line-height:1.04;letter-spacing:-.05em;text-wrap:balance}
-h1{font-size:clamp(2.45rem,5.5vw,4.85rem);margin:.95rem 0 1.3rem}h2{font-size:clamp(2rem,4vw,3.15rem)}h3{font-size:1.4rem;letter-spacing:-.035em;margin:.5rem 0}
-p{color:var(--muted);max-width:49ch}.lead{font-size:1.13rem}
-.action{display:inline-flex;color:var(--strong);background:var(--accent);padding:1rem 1.3rem;text-decoration:none;font-weight:800;border-radius:8px}
-.action:hover{text-decoration:underline}.hero .action{margin-top:1.5rem}
-.quick{padding:1.4rem 0;border-block:1px solid var(--line)}.quick a{color:var(--detail)}
-#check{padding:clamp(2.5rem,5vw,4rem) 0}.grid{align-items:stretch;gap:1.2rem;margin-top:2rem}
-article{padding:1.4rem;background:var(--panel);border-radius:var(--radius)}
-.closing{gap:1.6rem;padding:clamp(1.3rem,4vw,3rem);border:2px solid var(--line);border-radius:var(--radius)}.closing p{margin-top:1rem}
-footer{font-size:.93rem;padding-block:1.7rem}
-@media(min-width:780px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5%}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-</style>
+:root{--base:#0b121d;--ink:#f6fafc;--muted:#c8d9e6;--accent:#78f0dc;--r:15px;--btn:#ff916e;--fg:#141820;--surface:#182533;--line:#ffffff29;--lift:0 14px 34px -22px #07172940,inset 0 1px 0 #ffffff2b}
+body{margin:0;background:var(--base);background-image:radial-gradient(ellipse 52% 32% at 90% 20%,#223c4b,transparent),radial-gradient(ellipse 65% 35% at 2% 69%,#472c34,transparent);color:var(--ink);font:1rem/1.58 system-ui,sans-serif;overflow-wrap:anywhere}
+aside{background:#1d303e;color:white;padding:.68rem 5%;text-align:center;font-size:.83rem}
+.wrap{width:min(90%,1160px);margin:auto}
+header,footer,nav,.brand,.action,.quick,.options,.closing{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+header{padding:1.4rem 0;gap:.9rem}
+.brand{font:860 clamp(1.28rem,2.25vw,1.65rem)/1.08 system-ui,sans-serif;letter-spacing:-.04em;gap:.7rem;flex-wrap:nowrap}
+.brand svg{width:36px;flex:none}
+nav,.quick,article,.closing,figure{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--lift)}
+nav{border-radius:14px;padding:4px;gap:0;font-size:.91rem}
+nav a{padding:.5rem 1rem;border-radius:inherit;text-decoration:none}
+nav a:last-child{background:var(--ink);color:var(--base)}
+a{display:inline-flex;min-height:44px;align-items:center;gap:.6rem;color:inherit;font-weight:660;text-underline-offset:.25em;text-decoration-thickness:1px}
+a:hover{text-decoration:underline;text-decoration-thickness:2px}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.skip{position:absolute;left:1em;top:-10em;padding:1em;background:var(--surface);z-index:2}.skip:focus{top:1rem}
+h1,h2,h3,p,figure{margin:0}h1,h2{font-family:system-ui,sans-serif;font-weight:860;letter-spacing:-.05em;line-height:1.03;text-wrap:balance}
+h1{font-size:clamp(2.5rem,5.3vw,5.2rem);margin:1rem 0 1.35rem}
+h2{font-size:clamp(2rem,3.6vw,3.1rem)}h3{font-size:1.38rem;line-height:1.15;letter-spacing:-.033em;margin:1.1rem 0 .75rem}
+p{color:var(--muted);max-width:52ch}.lead{font-size:clamp(1.06rem,1.5vw,1.21rem);max-width:44ch}
+.tag,.num,.number{color:var(--accent);font-size:.8rem;letter-spacing:.105em;font-weight:790;text-transform:uppercase}
+.tag{display:flex;align-items:center;gap:.65rem}.tag:before{content:"";width:24px;height:3px;flex:none;background:currentColor}
+.hero,.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem}
+.hero{align-items:center;padding:clamp(1.25rem,3.5vw,3rem) 0 clamp(2rem,5vw,4rem)}
+.options{justify-content:flex-start;gap:.65rem 1.5rem}
+.action{display:inline-flex;padding:1rem 1.4rem;font-size:1.05rem;background-color:var(--btn);color:var(--fg);border:1px solid var(--line);box-shadow:0 8px 20px -10px var(--btn),inset 0 1px 1px #ffffff7a;border-radius:13px;text-decoration:none}
+.action span{font-size:1.3rem;line-height:1}.hero .action,.options{margin-top:1.55rem}.options .action{margin:0}
+figure{padding:9px;position:relative;max-width:550px;width:100%;justify-self:center;box-shadow:0 22px 50px -25px #16243066,var(--lift)}
+figure svg{display:block;width:100%;height:auto;border-radius:calc(var(--r) - 5px)}
+figcaption{text-align:center;color:var(--muted);padding:.65rem .25rem .18rem;font-size:.81rem;font-weight:590}
+.quick,.closing{padding:clamp(1.25rem,3vw,2.3rem)}.quick{padding-block:1.25rem}
+.quick strong{font-size:1.12rem;letter-spacing:-.015em}.quick a,.directions{color:var(--accent)}
+#services,#check{padding:clamp(2.75rem,5vw,4.5rem) 0}.grid{gap:1rem;margin-top:1.7rem}
+article{padding:clamp(1.25rem,2.3vw,2rem)}
+.num,.number{display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:36px;background:var(--base);border-radius:var(--r);border:1px solid var(--line)}
+.closing{gap:1.4rem;background:var(--surface)}.closing p,address{margin-top:1rem}address{font-size:1.14rem;font-weight:650;font-style:normal}
+footer{padding:1.6rem 0;font-size:.95rem}
+@supports ((backdrop-filter:blur(10px)) or (-webkit-backdrop-filter:blur(10px))){
+nav,.quick,article,.closing,figure,.action{background-image:linear-gradient(145deg,#ffffff0c,transparent 46%,#ffffff08);-webkit-backdrop-filter:blur(16px) saturate(125%);backdrop-filter:blur(16px) saturate(125%)}
+nav,.quick,article,.closing,figure{background-color:#182735cf}
+.action{background-color:#ff916ef7;background-image:linear-gradient(#ffffff10,transparent 54%)}
+}
+@media(min-width:820px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5%}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:819px){h1{font-size:clamp(2.5rem,8.6vw,4.1rem)}header{padding-block:1.2rem}nav{font-size:.88rem}nav a{padding-inline:.8rem}}
+@media(max-width:520px){nav{width:100%;flex-wrap:nowrap;font-size:clamp(.77rem,3.65vw,.92rem)}nav a{padding:.55rem .55rem;justify-content:center;flex:auto;line-height:1.3;text-align:center}figure{padding:6px}.quick{gap:.4rem}.tag{font-size:.74rem}.options{column-gap:1rem}.action{padding:.9rem 1rem;font-size:1rem}figcaption{font-size:.76rem}}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){nav,.quick,article,.closing,figure,.action{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--surface)}.action{background:var(--btn)}}
+@media(prefers-reduced-motion:reduce){*{transition:none;animation:none;scroll-behavior:auto}}
+h1{letter-spacing:-.065em}.num{font-family:monospace}article{border-bottom:3px solid #67d9d0}
+@media(max-width:420px){h1{font-size:clamp(2.05rem,9.6vw,2.5rem);margin:.75rem 0 1rem}.hero{gap:1.35rem}.options{margin-top:1rem}.lead{font-size:1rem}} </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -43,9 +68,9 @@ footer{font-size:.93rem;padding-block:1.7rem}
 <section class="hero" aria-labelledby="headline"><div>
 <p class="tag">Colorado Springs · Car stereo</p>
 <h1 id="headline">Better sound starts with your car.</h1>
-<p class="lead">Looking for clearer vocals, deeper bass or a new stereo? Call Sick L E D Car Stereo to discuss your vehicle. You can also ask about remote start or lighting.</p>
+<p class="lead">Call to discuss installing a stereo, remote start or lighting. Have your vehicle’s year, make and model ready.</p>
 <a class="action" href="tel:+17193680691">Call 719-368-0691 <span aria-hidden="true">↗</span></a>
-</div><svg viewBox="0 0 520 430" aria-hidden="true">
+</div><figure><svg viewBox="0 0 520 430" role="img" aria-label="Car speaker and illuminated stereo equalizer surrounded by a waveform and sound rings."><title>Car speaker and illuminated stereo equalizer surrounded by a waveform and sound rings.</title>
 <rect width="520" height="430" rx="22" fill="#1d2935"/>
 <defs><pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#445969"/></pattern>
 <radialGradient id="cone"><stop stop-color="#11161f"/><stop offset=".77" stop-color="#405368"/><stop offset="1" stop-color="#16212c"/></radialGradient>
@@ -54,7 +79,7 @@ footer{font-size:.93rem;padding-block:1.7rem}
 <path d="M0 297 520 92v110L0 407z" fill="#ff6d48"/>
 <path d="M0 281 520 76M0 422 520 217" stroke="#ff8763" stroke-width="4"/>
 <g transform="translate(305 187) rotate(14)">
-<circle r="159" fill="#0b1117" stroke="url(#rim)" stroke-width="5"/>
+<g stroke="#87fdeb" stroke-width="2" opacity=".75"><path transform="rotate(0)" d="M0-165v-17"/><path transform="rotate(4)" d="M0-165v-29"/><path transform="rotate(8)" d="M0-165v-23"/><path transform="rotate(12)" d="M0-165v-8"/><path transform="rotate(16)" d="M0-165v-7"/><path transform="rotate(20)" d="M0-165v-21"/><path transform="rotate(24)" d="M0-165v-29"/><path transform="rotate(28)" d="M0-165v-18"/><path transform="rotate(32)" d="M0-165v-6"/><path transform="rotate(36)" d="M0-165v-10"/><path transform="rotate(40)" d="M0-165v-25"/><path transform="rotate(44)" d="M0-165v-28"/><path transform="rotate(48)" d="M0-165v-14"/><path transform="rotate(52)" d="M0-165v-5"/><path transform="rotate(56)" d="M0-165v-14"/><path transform="rotate(60)" d="M0-165v-28"/><path transform="rotate(64)" d="M0-165v-25"/><path transform="rotate(68)" d="M0-165v-10"/><path transform="rotate(72)" d="M0-165v-6"/><path transform="rotate(76)" d="M0-165v-19"/><path transform="rotate(80)" d="M0-165v-29"/><path transform="rotate(84)" d="M0-165v-21"/><path transform="rotate(88)" d="M0-165v-7"/><path transform="rotate(92)" d="M0-165v-8"/><path transform="rotate(96)" d="M0-165v-23"/><path transform="rotate(100)" d="M0-165v-29"/><path transform="rotate(104)" d="M0-165v-17"/><path transform="rotate(108)" d="M0-165v-5"/><path transform="rotate(112)" d="M0-165v-12"/><path transform="rotate(116)" d="M0-165v-26"/><path transform="rotate(120)" d="M0-165v-27"/><path transform="rotate(124)" d="M0-165v-12"/><path transform="rotate(128)" d="M0-165v-5"/><path transform="rotate(132)" d="M0-165v-16"/><path transform="rotate(136)" d="M0-165v-28"/><path transform="rotate(140)" d="M0-165v-24"/><path transform="rotate(144)" d="M0-165v-9"/><path transform="rotate(148)" d="M0-165v-7"/><path transform="rotate(152)" d="M0-165v-20"/><path transform="rotate(156)" d="M0-165v-29"/><path transform="rotate(160)" d="M0-165v-19"/><path transform="rotate(164)" d="M0-165v-6"/><path transform="rotate(168)" d="M0-165v-9"/><path transform="rotate(172)" d="M0-165v-24"/><path transform="rotate(176)" d="M0-165v-28"/><path transform="rotate(180)" d="M0-165v-15"/><path transform="rotate(184)" d="M0-165v-5"/><path transform="rotate(188)" d="M0-165v-13"/><path transform="rotate(192)" d="M0-165v-27"/><path transform="rotate(196)" d="M0-165v-26"/><path transform="rotate(200)" d="M0-165v-11"/><path transform="rotate(204)" d="M0-165v-5"/><path transform="rotate(208)" d="M0-165v-18"/><path transform="rotate(212)" d="M0-165v-29"/><path transform="rotate(216)" d="M0-165v-22"/><path transform="rotate(220)" d="M0-165v-8"/><path transform="rotate(224)" d="M0-165v-7"/><path transform="rotate(228)" d="M0-165v-22"/><path transform="rotate(232)" d="M0-165v-29"/><path transform="rotate(236)" d="M0-165v-18"/><path transform="rotate(240)" d="M0-165v-6"/><path transform="rotate(244)" d="M0-165v-11"/><path transform="rotate(248)" d="M0-165v-25"/><path transform="rotate(252)" d="M0-165v-27"/><path transform="rotate(256)" d="M0-165v-13"/><path transform="rotate(260)" d="M0-165v-5"/><path transform="rotate(264)" d="M0-165v-15"/><path transform="rotate(268)" d="M0-165v-28"/><path transform="rotate(272)" d="M0-165v-24"/><path transform="rotate(276)" d="M0-165v-10"/><path transform="rotate(280)" d="M0-165v-6"/><path transform="rotate(284)" d="M0-165v-19"/><path transform="rotate(288)" d="M0-165v-29"/><path transform="rotate(292)" d="M0-165v-21"/><path transform="rotate(296)" d="M0-165v-7"/><path transform="rotate(300)" d="M0-165v-9"/><path transform="rotate(304)" d="M0-165v-23"/><path transform="rotate(308)" d="M0-165v-28"/><path transform="rotate(312)" d="M0-165v-16"/><path transform="rotate(316)" d="M0-165v-5"/><path transform="rotate(320)" d="M0-165v-12"/><path transform="rotate(324)" d="M0-165v-27"/><path transform="rotate(328)" d="M0-165v-26"/><path transform="rotate(332)" d="M0-165v-12"/><path transform="rotate(336)" d="M0-165v-5"/><path transform="rotate(340)" d="M0-165v-16"/><path transform="rotate(344)" d="M0-165v-29"/><path transform="rotate(348)" d="M0-165v-23"/><path transform="rotate(352)" d="M0-165v-8"/><path transform="rotate(356)" d="M0-165v-7"/></g><circle r="159" fill="#0b1117" stroke="url(#rim)" stroke-width="5"/>
 <circle r="144" fill="#253440" stroke="#66ebdb" stroke-width="3"/>
 <circle r="133" fill="url(#cone)" stroke="#101922" stroke-width="12"/>
 <circle r="102" fill="none" stroke="#587084" stroke-width="2"/>
@@ -69,12 +94,12 @@ footer{font-size:.93rem;padding-block:1.7rem}
 <circle cx="61" cy="55" r="32" stroke="#ff7b54" stroke-width="4" fill="url(#rim)"/>
 <circle cx="61" cy="55" r="25" fill="#233242"/><path d="m69 39 5-7" stroke="white" stroke-width="4"/>
 <path d="M114 76v-16" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/><path d="M124 76v-32" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/><path d="M134 76v-24" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/><path d="M144 76v-40" stroke="#ff8059" stroke-width="6" stroke-dasharray="6 2"/><path d="M154 76v-48" stroke="#ff8059" stroke-width="6" stroke-dasharray="6 2"/><path d="M164 76v-32" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/><path d="M174 76v-16" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/><path d="M184 76v-24" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/><path d="M194 76v-8" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/><path d="M204 76v-16" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/><path d="M214 76v-32" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/><path d="M224 76v-48" stroke="#ff8059" stroke-width="6" stroke-dasharray="6 2"/><path d="M234 76v-40" stroke="#ff8059" stroke-width="6" stroke-dasharray="6 2"/><path d="M244 76v-32" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/><path d="M254 76v-24" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/><path d="M264 76v-32" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/><path d="M274 76v-16" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/><path d="M284 76v-8" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/>
-</g></svg></section>
-<div class="quick"><div><strong>Shop location</strong><br>2509 E Platte Pl A, Colorado Springs, CO</div><a href="https://www.google.com/maps/place/?q=place_id:ChIJddhowgUKaYgRxnOYvi2wCXc">Shop &amp; reviews on Google Maps ↗</a></div>
+</g><path d="M21 112h28l8-18 11 45 11-78 11 108 10-64 8 15 9-8h22" fill="none" stroke="#7bf1df" stroke-width="4" stroke-linejoin="round"/><g transform="translate(430 360)"><circle r="37" stroke="#7b96af" stroke-width="3" fill="#0b141d"/><circle r="29" stroke="#ff8a56" stroke-width="4" fill="#142837"/><path d="M0-16v17m-8-10a13 13 0 1 0 16 0" stroke="#fff" fill="none" stroke-linecap="round" stroke-width="3"/></g></svg><figcaption>Illustration only · Audio system detail</figcaption></figure></section>
+<div class="quick"><div><strong>Shop location</strong><br>2509 E Platte Pl A, Colorado Springs, CO</div><a href="https://www.google.com/maps/place/?q=place_id:ChIJddhowgUKaYgRxnOYvi2wCXc">Shop &amp; reviews on Google Maps&nbsp;↗</a></div>
 <section id="check"><h2>Three details for the shop</h2>
 <div class="grid"><article><span class="num" aria-hidden="true">01</span><h3>Year</h3><p>What model year is your vehicle? Parts can change from one year to the next.</p></article>
 <article><span class="num" aria-hidden="true">02</span><h3>Make</h3><p>Have the manufacturer’s name ready, such as Ford, Toyota or Honda.</p></article>
-<article><span class="num" aria-hidden="true">03</span><h3>Model</h3><p>Share the model and trim if you know it. Mention any factory audio or remote start system.</p></article></div></section>
+<article><span class="num" aria-hidden="true">03</span><h3>Model</h3><p>Give the model and, if known, the trim. Mention any factory audio or remote start system.</p></article></div></section>
 <section class="closing" id="call"><div><h2>Talk through your upgrade</h2>
 <p>Tell the shop what you drive and what you’d like to change. Ask which options fit your vehicle.</p></div>
 <a class="action" href="tel:+17193680691">Call 719-368-0691 <span aria-hidden="true">↗</span></a></section>

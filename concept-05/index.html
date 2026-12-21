@@ -9,29 +9,54 @@
 <title>ConstellaOne concept · American Dog Tails · Colorado Springs</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font:1rem/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-wrap:anywhere}
-body{--paper:#fffaf0;--ink:#352723;--muted:#554840;--detail:#23615b;--accent:#19594f;--strong:#fffdf3;--panel:#f7ebd6;--line:#ccbba2;--radius:30px;--face:Georgia,serif}.brand{font-family:Georgia,serif;letter-spacing:-.035em}.action{border-radius:40px}
-aside{background:#224d47;color:white;text-align:center;font-size:.875rem;padding:.65rem 1rem}
-.wrap{width:min(90%,1120px);margin:auto}header,footer,nav,.quick,.closing,.action,.brand{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.9rem}
-header,footer{padding:1.3rem 0}header{border-bottom:1px solid var(--line)}.brand{font-size:clamp(1.25rem,3vw,1.6rem);font-weight:800;line-height:1.15;flex-wrap:nowrap;gap:.6rem}
-.brand svg{width:32px;flex:none}nav{column-gap:1.5rem;font-size:.95rem}a{color:inherit;font-weight:680;text-underline-offset:5px;display:inline-flex;min-height:44px;align-items:center}
-a:focus-visible{outline:3px solid var(--detail);outline-offset:5px}a:hover{text-decoration-thickness:3px}
-.skip{position:absolute;left:1rem;top:-12rem;background:var(--paper);padding:.7rem}.skip:focus{top:1rem}
-.hero,.grid{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:2rem}
-.hero{padding:clamp(2rem,5vw,4.7rem) 0}.hero svg{display:block;width:100%;height:auto}
-.tag,.num{color:var(--detail);font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-h1,h2,h3,p{margin:0}h1,h2{font-family:var(--face);line-height:1.04;letter-spacing:-.05em;text-wrap:balance}
-h1{font-size:clamp(2.45rem,5.5vw,4.85rem);margin:.95rem 0 1.3rem}h2{font-size:clamp(2rem,4vw,3.15rem)}h3{font-size:1.4rem;letter-spacing:-.035em;margin:.5rem 0}
-p{color:var(--muted);max-width:49ch}.lead{font-size:1.13rem}
-.action{display:inline-flex;color:var(--strong);background:var(--accent);padding:1rem 1.3rem;text-decoration:none;font-weight:800;border-radius:40px}
-.action:hover{text-decoration:underline}.hero .action{margin-top:1.5rem}
-.quick{padding:1.4rem 0;border-block:1px solid var(--line)}.quick a{color:var(--detail)}
-#check{padding:clamp(2.5rem,5vw,4rem) 0}.grid{align-items:stretch;gap:1.2rem;margin-top:2rem}
-article{padding:1.4rem;background:var(--panel);border-radius:var(--radius)}
-.closing{gap:1.6rem;padding:clamp(1.3rem,4vw,3rem);border:2px solid var(--line);border-radius:var(--radius)}.closing p{margin-top:1rem}
-footer{font-size:.93rem;padding-block:1.7rem}
-@media(min-width:780px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5%}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-</style>
+:root{--base:#fff9eb;--ink:#34241f;--muted:#595043;--accent:#155e52;--r:32px;--btn:#155b51;--fg:white;--surface:#fff;--line:#21273624;--lift:0 14px 34px -22px #07172940,inset 0 1px 0 #fff}
+body{margin:0;background:var(--base);background-image:radial-gradient(ellipse 52% 32% at 90% 20%,#fbe1a1,transparent),radial-gradient(ellipse 65% 35% at 2% 69%,#b6e4d9,transparent);color:var(--ink);font:1rem/1.58 system-ui,sans-serif;overflow-wrap:anywhere}
+aside{background:#34241f;color:white;padding:.68rem 5%;text-align:center;font-size:.83rem}
+.wrap{width:min(90%,1160px);margin:auto}
+header,footer,nav,.brand,.action,.quick,.options,.closing{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+header{padding:1.4rem 0;gap:.9rem}
+.brand{font:700 clamp(1.28rem,2.25vw,1.65rem)/1.08 Georgia,serif;letter-spacing:-.04em;gap:.7rem;flex-wrap:nowrap}
+.brand svg{width:36px;flex:none}
+nav,.quick,article,.closing,figure{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--lift)}
+nav{border-radius:40px;padding:4px;gap:0;font-size:.91rem}
+nav a{padding:.5rem 1rem;border-radius:inherit;text-decoration:none}
+nav a:last-child{background:var(--ink);color:var(--base)}
+a{display:inline-flex;min-height:44px;align-items:center;gap:.6rem;color:inherit;font-weight:660;text-underline-offset:.25em;text-decoration-thickness:1px}
+a:hover{text-decoration:underline;text-decoration-thickness:2px}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.skip{position:absolute;left:1em;top:-10em;padding:1em;background:var(--surface);z-index:2}.skip:focus{top:1rem}
+h1,h2,h3,p,figure{margin:0}h1,h2{font-family:Georgia,serif;font-weight:700;letter-spacing:-.05em;line-height:1.03;text-wrap:balance}
+h1{font-size:clamp(2.5rem,5.9vw,5.2rem);margin:1rem 0 1.35rem}
+h2{font-size:clamp(2rem,3.6vw,3.1rem)}h3{font-size:1.38rem;line-height:1.15;letter-spacing:-.033em;margin:1.1rem 0 .75rem}
+p{color:var(--muted);max-width:52ch}.lead{font-size:clamp(1.06rem,1.5vw,1.21rem);max-width:44ch}
+.tag,.num,.number{color:var(--accent);font-size:.8rem;letter-spacing:.105em;font-weight:790;text-transform:uppercase}
+.tag{display:flex;align-items:center;gap:.65rem}.tag:before{content:"";width:24px;height:3px;flex:none;background:currentColor}
+.hero,.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem}
+.hero{align-items:center;padding:clamp(1.25rem,3.5vw,3rem) 0 clamp(2rem,5vw,4rem)}
+.options{justify-content:flex-start;gap:.65rem 1.5rem}
+.action{display:inline-flex;padding:1rem 1.4rem;font-size:1.05rem;background-color:var(--btn);color:var(--fg);border:1px solid var(--line);box-shadow:0 8px 20px -10px var(--btn),inset 0 1px 1px #ffffff7a;border-radius:40px;text-decoration:none}
+.action span{font-size:1.3rem;line-height:1}.hero .action,.options{margin-top:1.55rem}.options .action{margin:0}
+figure{padding:9px;position:relative;max-width:550px;width:100%;justify-self:center;box-shadow:0 22px 50px -25px #16243066,var(--lift)}
+figure svg{display:block;width:100%;height:auto;border-radius:calc(var(--r) - 5px)}
+figcaption{text-align:center;color:var(--muted);padding:.65rem .25rem .18rem;font-size:.81rem;font-weight:590}
+.quick,.closing{padding:clamp(1.25rem,3vw,2.3rem)}.quick{padding-block:1.25rem}
+.quick strong{font-size:1.12rem;letter-spacing:-.015em}.quick a,.directions{color:var(--accent)}
+#services,#check{padding:clamp(2.75rem,5vw,4.5rem) 0}.grid{gap:1rem;margin-top:1.7rem}
+article{padding:clamp(1.25rem,2.3vw,2rem)}
+.num,.number{display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:36px;background:var(--base);border-radius:var(--r);border:1px solid var(--line)}
+.closing{gap:1.4rem;background:var(--surface)}.closing p,address{margin-top:1rem}address{font-size:1.14rem;font-weight:650;font-style:normal}
+footer{padding:1.6rem 0;font-size:.95rem}
+@supports ((backdrop-filter:blur(10px)) or (-webkit-backdrop-filter:blur(10px))){
+nav,.quick,article,.closing,figure,.action{background-image:linear-gradient(145deg,#ffffff30,transparent 46%,#ffffff08);-webkit-backdrop-filter:blur(16px) saturate(125%);backdrop-filter:blur(16px) saturate(125%)}
+nav,.quick,article,.closing,figure{background-color:#ffffffa8}
+.action{background-color:#155b51f7;background-image:linear-gradient(#ffffff10,transparent 54%)}
+}
+@media(min-width:820px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5%}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:819px){h1{font-size:clamp(2.5rem,8.6vw,4.1rem)}header{padding-block:1.2rem}nav{font-size:.88rem}nav a{padding-inline:.8rem}}
+@media(max-width:520px){nav{width:100%;flex-wrap:nowrap;font-size:clamp(.77rem,3.65vw,.92rem)}nav a{padding:.55rem .55rem;justify-content:center;flex:auto;line-height:1.3;text-align:center}figure{padding:6px}.quick{gap:.4rem}.tag{font-size:.74rem}.options{column-gap:1rem}.action{padding:.9rem 1rem;font-size:1rem}figcaption{font-size:.76rem}}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){nav,.quick,article,.closing,figure,.action{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--surface)}.action{background:var(--btn)}}
+@media(prefers-reduced-motion:reduce){*{transition:none;animation:none;scroll-behavior:auto}}
+figure,figure svg{border-radius:44px}.num{border-radius:50%;min-height:42px}
+@media(max-width:420px){h1{font-size:clamp(2.05rem,9.6vw,2.5rem);margin:.75rem 0 1rem}.hero{gap:1.35rem}.options{margin-top:1rem}.lead{font-size:1rem}} </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,11 +67,11 @@ footer{font-size:.93rem;padding-block:1.7rem}
 <main id="main">
 <section class="hero" aria-labelledby="headline"><div>
 <p class="tag">Colorado Springs · Mobile dog grooming</p>
-<h1 id="headline">Grooming closer to home.</h1>
-<p class="lead">Call American Dog Tails to ask whether a mobile grooming visit is available for your dog. Have your ZIP code, breed and dog’s size handy.</p>
+<h1 id="headline">A fresh coat, close to home.</h1>
+<p class="lead">Call to ask about mobile grooming availability. Have your ZIP code, your dog’s breed and size ready.</p>
 <a class="action" href="tel:+17196068660">Call 719-606-8660 <span aria-hidden="true">↗</span></a>
-</div><svg viewBox="0 0 520 430" aria-hidden="true">
-<rect width="520" height="430" rx="90" fill="#ffd98a"/>
+</div><figure><svg viewBox="0 0 520 430" role="img" aria-label="Happy dog with a crown of suds in a tub, surrounded by soap bubbles and a rubber duck."><title>Happy dog with a crown of suds in a tub, surrounded by soap bubbles and a rubber duck.</title>
+<linearGradient id="apricot" x2=".25" y2="1"><stop offset="0" stop-color="#ffce79"/><stop offset="1" stop-color="#ffeec1"/></linearGradient><linearGradient id="tub" x2=".25" y2="1"><stop offset="0" stop-color="#449f96"/><stop offset="1" stop-color="#236859"/></linearGradient><rect width="520" height="430" rx="90" fill="url(#apricot)"/>
 <circle cx="259" cy="216" r="180" fill="#fff0c9"/>
 <g stroke="#402d26" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
 <path fill="#bd603f" d="M345 301q69 12 72-59c4-34 55-29 44 22q-19 82-116 72z"/>
@@ -58,12 +83,14 @@ footer{font-size:.93rem;padding-block:1.7rem}
 <path fill="none" d="M193 166q12-18 25 0m68 0q11-18 24 0M251 203v14q-24 27-41 2m41-2q21 27 39 2"/>
 <path fill="#402d26" d="M233 192q1-9 18-9t18 9q-2 11-18 16-17-6-18-16z"/>
 <path fill="#fff" d="M180 99q-10-31 23-30 1-39 39-27 34-33 58 12 40-2 29 32 22 38-24 32-20 16-38-5-24 22-46-1-31 20-41-13z"/>
-<path fill="#448c83" d="M79 329h362l-26 49q-9 21-39 21H143q-31 0-40-21z"/>
+<path fill="url(#tub)" d="M79 329h362l-26 49q-9 21-39 21H143q-31 0-40-21z"/>
 <rect x="61" y="303" width="395" height="38" rx="19" fill="#87cdc3"/>
 <path fill="#fff3de" d="M136 312c0-57 82-53 82 1 0 41-82 39-82-1zM283 313c0-56 82-55 82-1 0 40-82 43-82 1z"/>
 <path d="M162 322v13m27-13v13m121-13v13m27-13v13" fill="none"/></g>
 <g fill="#fff" stroke="#599d94" stroke-width="4"><circle cx="73" cy="95" r="21"/><circle cx="104" cy="51" r="10"/><circle cx="426" cy="72" r="25"/><circle cx="459" cy="120" r="11"/><circle cx="97" cy="259" r="14"/></g>
-</svg></section>
+<g fill="white" fill-opacity=".55" stroke="#fff" stroke-width="3"><circle cx="458" cy="246" r="32"/><circle cx="61" cy="232" r="15"/><circle cx="392" cy="32" r="11"/></g>
+<path d="M440 242q0-11 14-14M60 92q0-8 9-9m342-12q0-12 11-14M122 356h256" stroke="white" opacity=".7" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g transform="translate(367 286)"><path fill="#ffcd49" stroke="#684428" stroke-width="4" d="M-23-4a19 19 0 1 1 29-6q17 12 35-6 8 37-36 37-42 0-28-25Z"/><path d="M-25-22h-17q0 13 18 11" fill="#e56a30"/><circle cx="-14" cy="-23" r="3" fill="#382a21"/><path d="M-5 0q13 6 22 1-7 16-22 8" fill="#ed922d"/></g></svg><figcaption>Illustration only · Bath time</figcaption></figure></section>
 <div class="quick"><div><strong>Mobile grooming</strong><br>Colorado Springs, CO</div><a href="https://www.facebook.com/americandogtails/">American Dog Tails on Facebook ↗</a></div>
 <section id="check"><h2>Before you call</h2>
 <div class="grid"><article><span class="num" aria-hidden="true">01</span><h3>ZIP code</h3><p>Start with your ZIP code so you can ask about mobile visits in your neighborhood.</p></article>
