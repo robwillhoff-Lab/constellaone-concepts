@@ -1,74 +1,187 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Widefield Vintage &amp; Antique · Security-Widefield</title><style>
-*{box-sizing:border-box}body,h1,h2,p,figure,blockquote{margin:0}body{color:var(--ink);background:var(--bg);font:17px/1.48 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
-main{isolation:isolate;position:relative;min-height:100svh;display:grid;grid-template-columns:48% 52%;grid-template-rows:auto 1fr auto;overflow:hidden;padding:0 0 0 6vw}
-header,.copy,section{grid-column:1;position:relative;z-index:1}
-header{padding:clamp(24px,4vh,52px) 0 0}.brand{display:flex;align-items:center;gap:10px;font-size:23px;line-height:1.1;font-weight:750;letter-spacing:-.045em}.brand svg{width:38px;flex:none}
-aside{font-size:13px;margin-top:9px;line-height:1.4}
-.copy{align-self:center;padding:clamp(38px,6vh,85px) 0}
-h1{letter-spacing:-.055em;line-height:.99;text-wrap:balance}h1 span,h1 em{display:block}h2{font-size:1.15rem;letter-spacing:-.025em}
-.kicker{font-size:13px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px}
-.lede{font-size:clamp(17px,1.45vw,23px);max-width:40ch;margin-top:24px;line-height:1.4}
-.links{margin-top:25px;display:flex;align-items:center;gap:7px 22px;flex-wrap:wrap}
-a,button{font-family:inherit;color:inherit;font-size:16px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:650;text-underline-offset:5px;touch-action:manipulation}
-a:hover{text-decoration-thickness:2px}a.primary{background:var(--accent);color:white;min-height:58px;padding:0 25px;text-decoration:none;font-size:18px;letter-spacing:-.02em}a.primary:hover{filter:brightness(.88)}
-button{cursor:pointer;padding:0;border:none;background:none}button:hover{text-decoration:underline;text-underline-offset:5px}
-:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-section{padding-bottom:clamp(30px,6vh,78px);max-width:510px}
-section p{margin-top:14px;max-width:46ch;min-height:3em}
-figure{grid-column:2;grid-row:1/4;position:relative;align-self:center}
-img{display:block;width:100%;height:auto}
-
-.group{display:flex;align-items:center;flex-wrap:wrap;gap:4px 22px}
-@media(max-width:900px){
- main{display:flex;flex-direction:column;min-height:0;padding:0 6vw}
- header{padding-top:21px}aside{margin-top:6px}.brand{font-size:21px}.brand svg{width:31px}
- .copy{padding:32px 0 0;align-self:stretch}.links{margin-top:17px}section{width:100%;max-width:620px;padding:18px 0 36px}
- .kicker{font-size:12px;margin-bottom:13px}.lede{margin-top:16px}
- figure{width:100%}}
-@media(max-width:540px){
- body{font-size:16px}.copy{padding-top:24px}header{padding-top:16px}.brand{font-size:19px}.brand svg{width:28px}aside{font-size:13px}
- a,button{font-size:14px}.links{gap:2px 14px}a.primary{min-height:51px;font-size:16px;padding:0 17px}
- .group{gap:4px 14px}.lede{font-size:16px}section p{min-height:4.5em}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Widefield Vintage &amp; Antique · Security-Widefield</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--orange:#ff722f;--pad:6vw;--muted:#bdbec1}
+body{margin:0;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:#0c0d0f;color:#f7f6f2}
+h1,h2,p,figure{margin:0}
+a,button{color:inherit;text-underline-offset:5px;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.skip{position:absolute;left:-200vw;z-index:10;background:#0c0d0f;padding:12px}
+.skip:focus{left:12px;top:12px}
+main{position:relative;isolation:isolate;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;padding:0 var(--pad)}
+header,footer,.brand,.links,.call,.reviews,.place,.choices{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:18px}
+header{padding:34px 0}
+.brand{gap:13px;font-size:21px;letter-spacing:-.045em;font-weight:650;white-space:nowrap}
+.brand svg{width:43px;color:var(--orange)}
+aside,footer{font-size:13px;color:var(--muted)}
+aside{text-shadow:0 1px 5px black}
+.stage{margin:auto 0;padding:28px 0 42px}
+.place,h2{font:600 12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.13em;text-transform:uppercase}
+.place{gap:9px;color:#d4d4d5}
+.place svg{width:16px;color:var(--orange)}
+.choices{gap:clamp(19px,2.2vw,40px);margin:0 0 clamp(34px,5vh,65px);width:fit-content;border-bottom:1px solid #ffffff30}
+button{line-height:1.15;font-family:inherit;font-weight:550;font-size:17px;letter-spacing:-.02em;background:none;color:#b6b8bc;cursor:pointer;padding:0;border:0;min-height:50px;position:relative}
+button:after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--orange);transform:scaleX(0)}
+button[aria-pressed=true],button:hover{color:#fff}
+button[aria-pressed=true]:after{transform:scaleX(1)}
+h1{font-family:"Helvetica Neue",Arial,sans-serif;font-size:clamp(62px,7.35vw,154px);font-weight:600;line-height:.99;letter-spacing:-.054em;margin:22px 0 36px -.047em}
+h1 span{display:block}
+h1 b{color:var(--orange)}
+.links{gap:26px;flex-wrap:wrap}
+.call,.reviews{gap:10px;min-height:46px;font-weight:600;font-size:15px;letter-spacing:-.015em;text-decoration:none;white-space:nowrap}
+.call{background:var(--orange);color:#130f0c;border-radius:50px;min-height:58px;font-size:18px;padding:0 25px;font-weight:700}
+.call:hover{background:#ff925f}
+.call svg{width:19px}
+.reviews{gap:6px}
+.reviews:hover{text-decoration:underline}
+.reviews svg{width:16px;color:var(--orange)}
+figure{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;mask-image:linear-gradient(90deg,transparent 34%,#000 59%)}
+figure img{position:absolute;width:max(93vw,106svh);left:81%;top:66%;opacity:0;transform:translate(-50%,-50%) scale(1.075) rotate(-3deg);mask-image:radial-gradient(ellipse closest-side,#000 82%,transparent 100%)}
+figure img:nth-child(2){width:80vw;left:84%;top:57%}
+figure img:nth-child(3){width:max(86vw,125svh);left:79%;top:58%}
+figure img.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
+.prep{margin-top:clamp(44px,7vh,96px);width:min(440px,40vw)}
+h2{color:var(--orange);margin-bottom:11px}
+.prep p{font-size:17px;line-height:1.48;color:#d0d0d1;text-wrap:pretty;min-height:5.92em}
+footer{padding:20px 0 28px;border-top:1px solid #ffffff25;text-shadow:0 1px 5px black}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:901px){
+ footer{position:relative;isolation:isolate;color:#ececef}
+ footer::before{content:"";position:absolute;inset:-64px calc(-1 * var(--pad)) 0;z-index:-1;pointer-events:none;background:linear-gradient(transparent,#0c0d0fd9 64px,#0c0d0ff5)}
 }
-:root{--bg:#f9f1e4;--ink:#432135;--accent:#791f2a}
-main{grid-template-columns:46% 54%;padding:0 4vw 0 6vw}
-header{padding-top:5vh}.brand{font:italic bold clamp(23px,2.3vw,42px)/1.15 Georgia,serif;letter-spacing:-.05em}
-.copy{padding:50px 0 12px}.copy:before{display:block;content:"";width:68px;height:2px;background:var(--accent);margin-bottom:28px}
-h1{font-family:Baskerville,Georgia,serif;font-size:clamp(54px,5.85vw,112px);font-weight:400;letter-spacing:-.052em;line-height:1.03;text-wrap:initial}
-h1 em{font-weight:400}.lede{font-weight:630;font-size:clamp(16px,1.32vw,21px)}
-.alias{font-size:15px;max-width:42ch;margin:9px 0 0}.primary{border-radius:0}.map{font-weight:480;font-size:15px}
-figure{padding:4vh 0 4vh 3vw}.portrait{position:relative}.portrait svg{position:absolute;inset:0;width:100%;opacity:0;transition:opacity .2s ease}
-.portrait path{stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 450ms ease}
-[data-pick="1"] .portrait svg{opacity:1}[data-pick="1"] .portrait path{stroke-dashoffset:0}
+@media(min-width:901px) and (max-width:1110px){.links{gap:15px}.call{padding:0 17px;font-size:16px}.reviews{font-size:14px}.prep p{font-size:15px}}
+@media(max-width:900px){
+ :root{--pad:6vw}
+ header{padding:22px 0 14px}.brand{font-size:18px;gap:8px}.brand svg{width:33px}
+ .stage{padding:8px 0 32px;margin:0}
+ .choices{margin-bottom:28px}
+ h1{font-size:min(14.8vw,94px);margin:15px 0 22px}
+ figure{position:relative;z-index:-1;margin:-18px calc(-1 * var(--pad)) -12px;height:min(74vw,430px);mask-image:linear-gradient(transparent,#000 18% 83%,transparent)}
+ figure img,figure img:nth-child(2),figure img:nth-child(3){width:133%;left:58%;top:54%}
+ figure img:nth-child(2){width:118%;left:53%;top:53%}
+ figure img:nth-child(3){width:138%;left:51%;top:56%}
+ .prep{width:min(100%,510px);margin:12px 0 0}.prep p{min-height:5.92em}
+ footer{padding:14px 0;flex-wrap:wrap}
+}
+@media(max-width:600px){
+ header{flex-direction:column;align-items:flex-start;gap:6px;padding:16px 0 6px}
+ aside{font-size:clamp(13px,3.6vw,14px);line-height:1.4;color:#d6d6d8;text-wrap:balance}
+ .brand{font-size:clamp(14px,4.3vw,19px);gap:6px}.brand svg{width:7vw}
+ .choices{width:100%;justify-content:space-between;gap:0;margin-bottom:24px}
+ button{font-size:clamp(14px,4vw,17px);min-height:45px}
+ .place,h2{font-size:10px}.place{gap:6px}.place svg{width:13px}
+ h1{font-size:14.4vw;margin:13px 0 20px}
+ .links{gap:6px 9px;justify-content:space-between}
+ .call{font-size:clamp(14px,4vw,18px);min-height:50px;gap:7px;padding:0 3vw}
+ .call svg{width:16px}.reviews{font-size:clamp(12px,3.35vw,15px);gap:3px}.reviews svg{width:13px}
+ figure{margin-top:-4px;height:79vw}
+ .prep p{font-size:16px;min-height:5.92em}footer{font-size:12px;gap:6px}
+}
+@media(max-width:380px){.call{padding:0 10px;gap:5px}.call svg{display:none}.links{gap:4px}.reviews{font-size:11.8px}.brand{letter-spacing:-.055em}}
+@media(prefers-reduced-motion:no-preference){
+ figure img{transition:transform 580ms cubic-bezier(.22,.68,.23,1),opacity 480ms ease}
+ button:after{transition:transform 230ms ease}
+ .reveal{animation:show 310ms ease-out backwards}
+ .prep .reveal{animation-delay:90ms}
+ @keyframes show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+.notice{max-width:31ch;font-size:13px;text-align:right;text-wrap:balance}@media(max-width:900px){.notice{max-width:none;width:100%;text-align:left;text-wrap:pretty}}
 
-section{align-self:start;min-height:235px;padding-top:16px}
-button{color:var(--accent);border-block:1px solid #791f2a75;min-height:53px}button svg{width:31px}
-section p{max-width:44ch;font-size:16px}
-@media(max-width:900px){main{padding:0 6vw}header{padding-top:22px}.copy{padding:26px 0 0}.copy:before{display:none}h1{font-size:min(11.1vw,72px)}.brand{font-size:clamp(19px,5.7vw,29px)}figure{padding:8px 0 0;width:min(100%,590px)}section{min-height:230px}}
-@media(max-width:540px){.alias{font-size:14px}.links{gap:3px 10px}.primary{width:100%}.map{font-size:14px;margin-left:12px}.links{display:contents}.primary{margin-top:15px}.lede{margin-top:13px}}
-@media(max-width:366px){.map,.links a:not(.primary){font-size:12px}.map{margin-left:6px}}
+:root{color-scheme:light;--paper:#f8efdf;--ink:#391b24;--orange:#872937;--muted:var(--ink)}
+body,.skip{background:var(--paper);color:var(--ink)}
+aside,footer,button,.place,.prep p,button:hover,button[aria-pressed=true]{color:var(--ink);text-shadow:none}
+aside{background:var(--paper);padding:4px 9px;border-radius:18px}
+:focus-visible{outline-color:var(--orange)}
+.choices,footer{border-color:color-mix(in srgb,var(--ink) 22%,transparent)}
 
-@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-footer{font-size:13px;line-height:1.5;padding:16px 6vw;border-top:1px solid currentColor;text-align:center;text-wrap:balance}.stock{font-size:15px;line-height:1.4;margin:3px 0 8px}
+.call{color:white}.call:hover{background:var(--ink);filter:brightness(.85)}
+.links{width:fit-content}
+.note{font-size:15px;margin-top:15px;max-width:min(40vw,445px);text-wrap:pretty}
+.note a{font-weight:650}
+h1{height:2em;font-size:6.6vw;white-space:nowrap}
+h1 span{width:fit-content}
+h1 span:first-child{font-size:var(--scale,1em);height:1em;line-height:1;display:flex;align-items:end}
+h1 span:last-child{font-size:var(--last,1em)}
+.prep{margin-top:clamp(27px,5vh,62px)}
+.stage{padding:12px 0 15px}
+figure{mask-image:linear-gradient(90deg,transparent 44%,black 52%)}
+figure img:nth-child(n){width:72vw;height:auto;left:80%;top:55%;mask-image:none}
+figure img[src="shears.webp"]{width:61vw;left:77%;top:49%}
+figure img[src="faucet.webp"]{width:63vw;top:56%;left:78%}
+figure img[src="lamp.webp"]{width:61vw;top:49%}
+figure img[src="drawer.webp"]{width:68vw;left:77%;top:51%}
+@media(min-width:901px){
+figure img[src="map.webp"],figure img[src="valve.webp"],figure img[src="elbow.webp"]{mask-image:linear-gradient(90deg,transparent,black 12%)}
+figure img[src="faucet.webp"]{mask-image:linear-gradient(90deg,transparent,black 5%)}
+.prep p{min-height:5.92em}
+}
+footer:before{display:none}
+footer{margin:0 calc(-1 * var(--pad));padding:16px var(--pad);background:var(--paper)}
+.measure{position:absolute;left:46%;top:31%;width:50%;height:55%;color:white}
+.measure svg{width:100%;height:100%;overflow:visible}
+.measure path{stroke:white;stroke-width:2;fill:none;vector-effect:non-scaling-stroke}
+.measure span{position:absolute;background:var(--orange);padding:4px 8px;border-radius:5px;font-size:14px;font-weight:bold}
+.measure span:nth-of-type(1){left:48%;top:-5%}.measure span:nth-of-type(2){left:7%;top:54%}.measure span:last-child{left:0;top:-1%}
+#measure{color:var(--orange);min-height:40px;text-decoration:underline;text-underline-offset:5px}
+@media(min-width:901px){.prep p{min-height:5.92em}.place{letter-spacing:.08em}.stage{width:100%}}
+@media(max-width:1100px){.place{letter-spacing:.045em}.links{gap:12px}}
+@media(max-width:900px){
+aside{padding:0}h1{font-size:min(13.4vw,88px)}
+figure{margin:6px calc(-1 * var(--pad)) 0;height:min(88vw,530px);mask-image:linear-gradient(transparent,black 12% 88%,transparent)}
+figure img:nth-child(n){width:min(119%,890px);left:53%;top:51%}
+figure img[src="shears.webp"],figure img[src="faucet.webp"],figure img[src="lamp.webp"]{width:min(103%,690px);left:51%}
+.note{max-width:450px;margin-top:9px;font-size:14px}
+.prep{margin-top:13px}.prep p{min-height:4.44em}
+.measure{left:8%;width:87%;top:24%;height:61%}
+.measure span{font-size:12px}
+}
+@media(max-width:600px){
+ .links{gap:4px;width:100%}.brand{font-size:clamp(16px,4.9vw,20px)}
+ header{gap:2px}.choices{margin-bottom:18px}
+ .note{font-size:13px}.place{font-size:10px}
+ h1{margin:11px 0 17px}
+ button{letter-spacing:-.035em}
+#measure{margin-top:9px}
+}
+@media(min-width:901px){figure{mask-image:none}figure img:nth-child(n){mask-image:linear-gradient(90deg,transparent,black 12%)}}.brand svg{width:clamp(26px,3vw,40px)}
+.brand,h1{font-family:Georgia,serif;letter-spacing:-.05em}
+h1{font-weight:normal;font-size:6.45vw}
+#measure{margin-top:20px;padding:0 6px}
+.measure{position:absolute;inset:50% auto auto 73%;transform:translate(-50%,-50%);width:min(52vw,82svh);height:auto;aspect-ratio:1}
+figure .measure img:nth-child(n),.measure svg{position:absolute;inset:0;width:100%;height:auto;transform:none;opacity:1;mask-image:none}
+.measure path{stroke:var(--orange);stroke-width:1.7}
+.measure span{transform:translate(-50%,-50%);line-height:1.2}
+.measure span:nth-of-type(1){left:58%;top:92%}.measure span:nth-of-type(2){left:92%;top:56%}.measure span:last-child{left:12%;top:91%}
+figure.wide img[src="drawer.webp"]{opacity:0;transform:translate(-50%,-50%) scale(.62)}
+@media(prefers-reduced-motion:no-preference){figure.wide .measure{animation:pull 580ms cubic-bezier(.22,.68,.23,1)}@keyframes pull{from{opacity:0;transform:translate(-50%,-50%) scale(1.22)}to{opacity:1;transform:translate(-50%,-50%)}}}
+@media(max-width:900px){
+h1{font-size:min(12.9vw,86px)}
+figure img[src="vessel.webp"]{width:min(88vw,530px);top:53%;left:52%}
+figure{mask-image:linear-gradient(transparent,black 5% 95%,transparent)}
+figure.wide{mask-image:none}
+.measure{width:min(87vw,526px);left:50%}
+.measure span{font-size:12px;padding:3px 5px}
+.measure span:nth-of-type(2){left:90%}
+}
 </style></head>
-<body><main data-pick="0">
-<header><div class="brand">Widefield Vintage &amp; Antique</div><aside>Unofficial preview</aside></header>
-<div class="copy"><h1>Vintage furniture, <em>décor &amp; collectibles.</em></h1>
-<p class="lede">141 Fontaine Blvd, Security-Widefield, CO</p>
-<p class="alias">Maps may show “Widefield Square Vintage and Thrift.”</p>
-<div class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=141+Fontaine+Blvd%2C+Security-Widefield%2C+CO" class="primary">Get directions ↗</a><a href="tel:+17195067729">Call 719-506-7729</a></div>
-<a class="map" href="https://www.google.com/maps/search/Widefield+Square+Vintage+and+Thrift+Colorado+Springs">Search Google Maps ↗</a><p class="stock">Looking for a particular piece? Call to check availability.</p></div>
-<figure><div class="portrait"><img src="room.webp" alt="A walnut cabinet with brass pulls, a pleated lamp and a ceramic vase">
-<svg viewBox="0 0 1400 1500" aria-hidden="true">
-<g fill="none" stroke="#6c1726" stroke-width="6">
-<path d="M153 1390v58m0-29h879m0-29v58"/><path d="M58 705h66m-33 0v642m-33 0h66"/><path d="M1022 605l28 65m-14-33 187-73m-14-33 28 66"/>
-</g><g fill="#fff6e2"><rect x="454" y="1364" width="277" height="102" rx="4"/><rect x="33" y="870" width="109" height="318" rx="4"/><rect x="1010" y="435" width="296" height="101" rx="4"/></g>
-<g fill="#6c1726" font-size="74" font-family="Georgia,serif" font-weight="bold" text-anchor="middle"><text x="592" y="1440">Width</text><text transform="translate(111 1028) rotate(-90)">Height</text><text x="1158" y="510">Depth</text></g></svg></div>
-</figure>
-<section><button aria-expanded="false" aria-controls="measure"><svg aria-hidden="true" viewBox="0 0 36 18"><path d="M1 1H35V17H1ZM7 1v6m5-6v10m6-10v6m6-6v10m5-10v6" stroke="currentColor" fill="none" stroke-width="2"/></svg><span>Show measurements</span></button>
-<p id="measure" hidden>Measure the widest, tallest and deepest points, including feet and handles. Check doorway clearance and tight turns. Leave space for drawers to open.</p></section>
-</main><footer>Website preview for owner review. This is not the official site.</footer><script src="guide.js"></script></body></html>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 34 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M1 13Q7 1 17 1t16 12Q26 25 17 25T1 13ZM4 13h26M17 1C5 8 6 19 17 25 28 19 29 8 17 1ZM17 1v24"/></svg>Widefield Vintage &amp; Antique</div><aside>Unofficial preview</aside></header>
+<div class="stage"><div class="choices" role="group" aria-label="Before you visit"><button aria-pressed="true">Furniture</button><button aria-pressed="false">Décor</button><button aria-pressed="false">Collectibles</button></div>
+<div class="place">141 Fontaine Blvd · Security-Widefield</div><h1><span style="--scale:1em">Vintage</span><span style="--last:1em">furniture<b>.</b></span></h1>
+<div class="links"><a class="call" href="https://www.google.com/maps/dir/?api=1&amp;destination=141+Fontaine+Blvd%2C+Security-Widefield%2C+CO"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M3 3H13V13"/></svg>Get directions</a><a class="reviews" href="tel:+17195067729">Call 719-506-7729</a></div>
+<p class="note">Call to check availability. Maps may show “Widefield Square Vintage and Thrift.” <a href="https://www.google.com/maps/search/Widefield+Square+Vintage+and+Thrift+Colorado+Springs">Search Google Maps</a></p><figure>
+<img class="on" fetchpriority="high" src="drawer.webp" width="1380" height="1380" alt="Walnut drawer corner with an aged brass pull">
+<img aria-hidden="true" fetchpriority="low" src="lamp.webp" width="1380" height="1380" alt="Pleated linen lampshade and turned brass lamp base">
+<img aria-hidden="true" fetchpriority="low" src="vessel.webp" width="1380" height="1380" alt="A sea-green glazed ceramic vessel with a small floral maker’s mark">
+<div hidden id="guides" class="measure"><img src="cabinet.webp" width="1100" height="1100" alt="Whole walnut cabinet with width across the front, height from floor to top and depth from front to back" fetchpriority="low"><svg aria-hidden="true" viewBox="0 0 1600 1600"><path d="M450 1422v106m960-106v106M450 1472h960M1485 420v959m-43-959h90m-90 959h90M110 1240l270 180M85 1277l50-74M355 1457l50-74"/></svg><span>Width</span><span>Height</span><span>Depth</span></div></figure><section class="prep"><h2>Before you visit</h2><p aria-live="polite" aria-atomic="true">Measure width, height and depth. Check doorways and tight turns along the way. Leave space to open the drawers.</p><button id="measure" aria-expanded="false" aria-controls="guides">Show measurements</button></section></div><footer><span>Widefield Vintage &amp; Antique · Security-Widefield, CO</span><span class="notice">Website preview for owner review. This is not the official site.</span></footer></main><script src="switch.js"></script></body></html>
