@@ -51,7 +51,7 @@ nav{padding:0 18px;border-radius:30px;background:#ffffff82;backdrop-filter:blur(
 @media(prefers-reduced-transparency:reduce),(forced-colors:active){nav{background:#fff;backdrop-filter:none;box-shadow:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none;transition:none;scroll-behavior:auto}}
 @media(max-width:1060px){.grid{grid-template-columns:1fr 1fr}.actions{gap:7px 14px}.action{font-size:1rem;padding:10px 14px}.reviews{font-size:.88rem}}
-@media(max-width:840px){.hero{grid-template-columns:1fr;gap:22px;padding:22px 0}.lead{max-width:58ch}figure{width:min(100%,480px);margin:auto}header{min-height:64px}nav{padding:0 12px;font-size:.88rem;gap:1rem}h1{font-size:clamp(2.6rem,10.8vw,4.2rem);margin:14px 0}.actions{margin:17px 0 4px}.hint{font-size:.91rem}.brand svg{width:31px}}
+@media(max-width:840px){.hero{grid-template-columns:1fr;gap:22px;padding:22px 0}.lead{max-width:58ch}figure{width:min(100%,480px);margin:auto}header{min-height:64px}nav{padding:0 12px;font-size:.88rem;gap:1rem}h1{font-size:clamp(2.6rem,10.8vw,4.2rem);margin:10px 0}.actions{margin:17px 0 4px}.hint{font-size:.91rem}.brand svg{width:31px}}
 @media(max-width:600px){nav a:last-child{display:none}.action{width:100%;justify-content:center;font-size:1.13rem;min-height:56px}.actions{gap:3px}.reviews{font-size:.92rem}.grid{grid-template-columns:1fr}article{gap:12px;padding:18px 0}article svg{width:27px;height:27px}.eyebrow{font-size:.71rem;letter-spacing:.1em}.closing{padding:22px}.quick{padding:24px 0}.brand{gap:5px}.lead{font-size:1rem}header{gap:4px}aside{font-size:.74rem}}
 @media(max-width:360px){.brand{font-size:.96rem}.brand svg{width:24px}nav{padding:0 8px;font-size:.8rem}h1{font-size:11.2vw}.eyebrow:before{width:16px}}
 figure{border-radius:19px;overflow:hidden}
@@ -61,6 +61,31 @@ figure{border-radius:19px;overflow:hidden}
 .topics a{font-size:.94rem;text-decoration-color:#a5674e;gap:6px}
 .topics a:after{content:"↓";color:var(--red)}article{scroll-margin-top:18px}article:target{border-top:2px solid var(--red)}
 @media(max-width:600px){.topics{grid-template-columns: .94fr 1.06fr;width:100%;gap:0 8px;margin-top:10px}.topics a{font-size:.85rem;line-height:1.35}.topics a:after{display:none}}
+
+body{background:#faf9f4}
+nav a:last-child,.eyebrow,h1 em,small,article svg{color:var(--ink)}
+.eyebrow{letter-spacing:.1em}
+.eyebrow:before{width:18px;height:2px}
+h1{font-size:clamp(2.2rem,10.7vw,3.65rem);line-height:1.03;margin:10px 0}
+h1 em{font-size:1em}
+.lead{max-width:48ch;text-wrap:pretty}
+.actions{margin:12px 0 10px}
+.action{border-radius:10px;box-shadow:none}
+.reviews{gap:8px}
+.reviews svg{width:18px}
+details{border-block:1px solid var(--line);max-width:36rem}
+summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-weight:700;min-height:52px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:3px solid #006dca;outline-offset:2px}
+summary span{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#e1ebe6}
+summary svg{width:17px}
+details[open] summary svg{transform:rotate(180deg)}
+@media(prefers-reduced-motion:no-preference){summary svg{transition:transform .18s ease}}
+details ol{padding:0;margin:0 0 15px;list-style:none;counter-reset:prep}
+details li{counter-increment:prep;display:flex;gap:10px;padding:5px 0;align-items:baseline;font-size:.96rem}
+details li:before{content:counter(prep,decimal-leading-zero);font-weight:800;font-size:.78rem;color:#40615f}
+@media(min-width:841px){h1{font-size:clamp(3rem,5.1vw,4.7rem)}.hero{grid-template-columns:1.22fr 1fr;padding:42px 0}.actions{margin:24px 0 18px}}
+@media(max-width:600px){.reviews{margin:auto}.actions{margin-bottom:4px}summary{font-size:.96rem}}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <aside>Unofficial design concept by ConstellaOne</aside>
@@ -68,13 +93,13 @@ figure{border-radius:19px;overflow:hidden}
 <header><div class="brand"><svg aria-hidden="true" viewBox="0 0 44 44"><path fill="#10333d" d="M0 6Q0 0 6 0H38Q44 0 44 6V38Q44 44 38 44H6Q0 44 0 38Z"/><path d="M6 29 18 12 25 23 30 17 38 29" fill="none" stroke="#fff1cc" stroke-width="4"/><circle cx="31" cy="10" r="4" fill="#ff945a"/></svg>Plumbing and Gas LLC</div>
 <nav aria-label="Page"><a href="#services">Services</a><a href="#area">Get in touch ↓</a></nav></header>
 <main id="main"><section class="hero"><div>
-<div class="eyebrow">Residential &amp; commercial</div>
-<h1>Plumbing &amp; gas <em>Peyton &amp; Falcon</em></h1>
-<p class="lead">From a recurring leak to a basement remodel, call to discuss your project.</p>
+<div class="eyebrow">Peyton &amp; Falcon, Colorado</div>
+<h1>Need plumbing <em>or gas work?</em></h1>
+<p class="lead">Pipe repairs, gas lines, water heaters and remodels for homes and businesses.</p>
 <div class="actions"><a class="action" href="tel:+17192431212"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3H8L10 8 7 10Q9 15 14 17L16 14 21 16V20Q21 23 14 21Q3 17 2 6Q2 3 4 3Z"/></svg> Call 719-243-1212</a>
-<a class="reviews" href="https://www.google.com/maps/search/Plumbing+and+Gas+LLC+Peyton+CO">Read Google reviews ↗</a></div>
-<p class="hint">For an estimate, share your town, property type and what you’d like to repair or install.</p>
-<div class="topics" role="group" aria-label="Jump to a project"><a href="#pipes">Repairs &amp; repiping</a><a href="#gas">Gas lines &amp; boilers</a><a href="#water">Water heaters</a><a href="#remodel">Remodels &amp; basements</a></div>
+<a class="reviews" href="https://www.google.com/maps/search/Plumbing+and+Gas+LLC+Peyton+CO">Search Google Maps ↗</a></div>
+<details><summary>What should I have ready?<span aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 7 6 6 6-6"/></svg></span></summary>
+<ol><li>Start with your town and whether it’s a home or business.</li><li>Describe what needs fixing or what you plan to install.</li><li>Ask if a visit is needed and what the estimate covers.</li></ol></details>
 </div><figure><svg role="img" aria-label="A stylized copper pipe and red valve frame mountain peaks, pine trees, a home and a workshop at sunset." viewBox="0 0 600 470" preserveAspectRatio="xMidYMid slice">
 <defs>
 <clipPath id="frame"><rect width="600" height="470" rx="28"/></clipPath>
