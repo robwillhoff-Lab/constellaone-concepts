@@ -47,17 +47,22 @@ h1,h2,h3,.brand{font-family:system-ui,sans-serif;font-weight:850}
 h1{letter-spacing:-.065em;line-height:.98;text-transform:uppercase}h1 em{font-size:.88em;font-style:normal}
 aside{background:#172534;color:white}.tag,li{font-family:ui-monospace,monospace}
 figure svg{border-radius:18px}header a,.action{border-radius:6px}
-ol{list-style:none;display:flex;flex-wrap:wrap;padding:0;margin:22px 0 6px;background:#142735}
-li{flex:1;padding:16px;border-left:3px solid var(--accent);font-size:.9rem}
-li strong{display:block;color:var(--accent);font:750 1.2rem system-ui}
-article{display:grid;grid-template-columns:26% 1fr;gap:4%;align-items:center;padding:17px 0;border-bottom:1px solid var(--line)}
-article p{max-width:64ch}article h3{color:var(--btn)}
-@media(max-width:760px){article{display:block}li{padding:8px;font-size:.8rem}li strong{font-size:1rem}h1 em{font-size:.84em}}@media(max-width:900px){.hero{grid-template-columns:1fr;gap:18px;padding:22px 0 30px}figure{max-width:370px}.lead{max-width:58ch}header{min-height:60px}.actions{margin:14px 0 6px}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:18px;padding:22px 0 30px}figure{max-width:370px}.lead{max-width:58ch}header{min-height:60px}.actions{margin:14px 0 6px}}
 @media(max-width:600px){.brand{font-size:1.08rem;gap:6px}.brand svg{width:26px}header{gap:4px}header a{padding:0 9px;font-size:.8rem}.tag{font-size:.72rem;letter-spacing:.08em}h1{font-size:clamp(2rem,10vw,3.25rem);margin:10px 0 12px}.lead{font-size:1rem;line-height:1.45}.actions{gap:1px}.action{width:100%;min-height:54px}.proof,.phone,.location{font-size:.91rem}.hero{padding-top:16px;gap:12px}figure{max-width:265px}.details{padding:22px 0}.closing{padding:20px}aside{font-size:.74rem}}
-@media(max-width:360px){.brand{font-size:.94rem}.brand svg{width:21px}header a{font-size:.75rem;padding:0 7px}.tag{font-size:.66rem}figure{max-width:225px}}</style></head><body>
+@media(max-width:360px){.brand{font-size:.94rem}.brand svg{width:21px}header a{font-size:.75rem;padding:0 7px}.tag{font-size:.66rem}figure{max-width:225px}}
+h1{font-size:clamp(2rem,5.15vw,4.6rem);line-height:1.02}h1 em{font-size:1em}
+.intro{margin:14px 0 22px;max-width:70ch}.tracks{border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}details[open]{background:#142735;box-shadow:inset 3px 0 var(--accent)}
+summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;padding:16px 22px;font-size:1.25rem;font-weight:750}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--btn);font:1.5rem monospace}
+details[open] summary::after{content:"−"}summary:hover,details[open] summary{color:var(--accent)}
+summary:focus-visible{outline:3px solid var(--btn);outline-offset:-3px}
+details p{padding:0 22px 20px;max-width:72ch}
+@media(max-width:900px){h1{font-size:clamp(2rem,10.5vw,3.6rem)}}
+</style></head><body>
 <a class="skip" href="#main">Skip to content</a><aside>Unofficial design concept by ConstellaOne</aside>
-<div class="wrap"><header><div class="brand"><svg aria-hidden="true" viewBox="0 0 36 36" fill="var(--accent)"><path d="M1 14h4v8H1zM8 7h4v22H8zM15 1h4v34h-4zM22 9h4v18h-4zM29 13h4v10h-4z"/></svg>Sick L E D Car Stereo</div><a href="#details">Vehicle checklist ↓</a></header>
-<main id="main"><section class="hero"><div><div class="tag">Colorado Springs · Car stereo</div><h1>Car audio<em>installation.</em></h1><p class="lead">Call to discuss a stereo, remote start or lighting installation. Have your vehicle’s year, make and model ready.</p>
+<div class="wrap"><header><div class="brand"><svg aria-hidden="true" viewBox="0 0 36 36" fill="var(--accent)"><path d="M1 14h4v8H1zM8 7h4v22H8zM15 1h4v34h-4zM22 9h4v18h-4zM29 13h4v10h-4z"/></svg>Sick L E D Car Stereo</div><a href="#details">Call prep ↓</a></header>
+<main id="main"><section class="hero"><div><div class="tag">Colorado Springs · Installation</div><h1>Car audio, <em>remote start</em> &amp; lighting</h1><p class="lead">Call with your vehicle’s year, make and model to discuss your install.</p>
 <div class="actions"><a class="action" href="tel:+17193680691">Call 719-368-0691 <span aria-hidden="true">↗</span></a><a class="proof" href="https://www.google.com/maps/place/?q=place_id:ChIJddhowgUKaYgRxnOYvi2wCXc">Read Google reviews ↗</a></div>
 <p class="location">2509 E Platte Pl A · Colorado Springs, CO</p></div><figure><svg viewBox="0 0 520 430" role="img" aria-label="Car speaker and illuminated stereo equalizer surrounded by a waveform and sound rings."><title>Car speaker and illuminated stereo equalizer surrounded by a waveform and sound rings.</title>
 <rect width="520" height="430" rx="22" fill="#1d2935"/>
@@ -84,5 +89,11 @@ article p{max-width:64ch}article h3{color:var(--btn)}
 <circle cx="61" cy="55" r="25" fill="#233242"/><path d="m69 39 5-7" stroke="white" stroke-width="4"/>
 <path d="M114 76v-16" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/><path d="M124 76v-32" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/><path d="M134 76v-24" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/><path d="M144 76v-40" stroke="#ff8059" stroke-width="6" stroke-dasharray="6 2"/><path d="M154 76v-48" stroke="#ff8059" stroke-width="6" stroke-dasharray="6 2"/><path d="M164 76v-32" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/><path d="M174 76v-16" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/><path d="M184 76v-24" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/><path d="M194 76v-8" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/><path d="M204 76v-16" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/><path d="M214 76v-32" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/><path d="M224 76v-48" stroke="#ff8059" stroke-width="6" stroke-dasharray="6 2"/><path d="M234 76v-40" stroke="#ff8059" stroke-width="6" stroke-dasharray="6 2"/><path d="M244 76v-32" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/><path d="M254 76v-24" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/><path d="M264 76v-32" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/><path d="M274 76v-16" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/><path d="M284 76v-8" stroke="#61dfd4" stroke-width="6" stroke-dasharray="6 2"/>
 </g><path d="M21 112h28l8-18 11 45 11-78 11 108 10-64 8 15 9-8h22" fill="none" stroke="#7bf1df" stroke-width="4" stroke-linejoin="round"/><g transform="translate(430 360)"><circle r="37" stroke="#7b96af" stroke-width="3" fill="#0b141d"/><circle r="29" stroke="#ff8a56" stroke-width="4" fill="#142837"/><path d="M0-16v17m-8-10a13 13 0 1 0 16 0" stroke="#fff" fill="none" stroke-linecap="round" stroke-width="3"/></g></svg></figure></section>
-<section id="details" class="details"><h2>What do you drive?</h2><ol><li><strong>Year</strong>Model year</li><li><strong>Make</strong>Manufacturer</li><li><strong>Model</strong>Trim if known</li></ol><div class="tracks"><article><h3>Audio</h3><p>Describe what you want to hear more clearly and whether you want to keep the factory screen.</p></article><article><h3>Remote start</h3><p>Mention a key or push-button start. Ask which options fit your vehicle.</p></article><article><h3>Lighting</h3><p>Identify the area you want to light and the effect you have in mind.</p></article></div></section>
+<section id="details" class="details"><h2>What are you installing?</h2>
+<p class="intro">Start with the year, make and model. Choose an install for the next details to share.</p>
+<div class="tracks">
+<details name="install" open><summary>Car audio</summary><p>What would you like to hear more clearly? Mention your current stereo and whether you want to keep the factory screen.</p></details>
+<details name="install"><summary>Remote start</summary><p>Does your vehicle use a key or a push button? Mention the transmission type and ask which options the installer can check.</p></details>
+<details name="install"><summary>Lighting</summary><p>Which area do you want to light? Describe where the lights would go and how you want to switch them on.</p></details>
+</div></section>
 <section class="closing"><div><h2>Talk through the install</h2><strong>Sick L E D Car Stereo · Colorado Springs</strong><p>Ask what fits your vehicle and what the installation would involve.</p></div><a class="action" href="tel:+17193680691">Call 719-368-0691 <span aria-hidden="true">↗</span></a></section></main><footer><a href="#main">Back to top ↑</a></footer></div></body></html>
