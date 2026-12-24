@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Rob Willhoff · AI &amp; Web Project Builder</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#0b1631;--blue:#103de4;--edge:#cad3e6;--paper:#f8f9fd;color:var(--ink);font:16px/1.4 "Helvetica Neue",Arial,sans-serif;background:var(--paper)}
+body,h1,p,h2{margin:0}
+body{background:radial-gradient(ellipse at 24% 65%,#dee8ff,transparent 42%),linear-gradient(117deg,#fff,#f6f8ff 52%,#fff)}
+main{min-height:100svh;display:grid;grid-template-columns:51% 49%;align-items:center;max-width:1940px;margin:auto;padding:65px 0}
+.sculpture{width:105%;margin-left:-2%;overflow:visible;aspect-ratio:1090/860}
+.ray{opacity:0}
+@media(prefers-reduced-motion:no-preference){.ray{animation:refraction 1.5s .35s cubic-bezier(.3,.05,.24,1) both}
+@keyframes refraction{0%{opacity:0;transform:translateX(0)}22%,71%{opacity:.89}100%{opacity:0;transform:translateX(940px)}}}
+section{width:min(41vw,660px);margin-left:3vw}
+h1{font-size:clamp(64px,7.45vw,150px);line-height:.98;white-space:nowrap;font-weight:600;letter-spacing:-.075em;margin-left:-.055em}
+#role{font-size:clamp(21px,2vw,35px);font-weight:550;color:var(--blue);letter-spacing:-.035em;margin:16px 0 20px}
+#intro{max-width:33ch;line-height:1.48;letter-spacing:-.02em;color:#414e66;font-size:clamp(18px,1.43vw,25px);text-wrap:balance}
+a,button{display:inline-flex;align-items:center;justify-content:center;gap:9px;color:inherit;font:inherit;background:none;border:0;text-decoration:none;cursor:pointer;padding:0;min-height:48px;font-weight:550;letter-spacing:-.02em}
+:focus-visible{outline:3px solid #00136c;outline-offset:4px}
+a:hover,button:hover{color:var(--blue)}
+a svg,button svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.actions{display:flex;gap:clamp(15px,1.6vw,30px);align-items:center;margin:38px 0}
+#save,dialog a{background:var(--blue);color:white;border-radius:14px;padding:0 23px;font-size:18px;min-height:60px;box-shadow:0 7px 20px #1645cf22,inset 0 1px 2px #ffffff60}
+#save:hover,dialog a:hover{background:#0729b6}
+.actions button{white-space:nowrap}
+button svg,nav svg{color:var(--blue)}
+nav{display:flex;align-items:center;column-gap:28px;row-gap:0;border-top:1px solid var(--edge);padding-top:16px;flex-wrap:wrap}
+nav a{gap:7px;font-size:17px}
+nav a:first-child{justify-content:start;width:100%;gap:12px;font-weight:450;font-size:19px}
+nav a:not(:first-child) svg{width:16px}
+dialog{background:white;color:var(--ink);border:1px solid var(--edge);border-radius:20px;width:min(365px,92vw);padding:16px 22px 22px;max-height:94svh}
+dialog::backdrop{background:#071334aa}
+dialog header{display:flex;align-items:center;justify-content:space-between}
+dialog h2{font-size:21px;letter-spacing:-.04em}
+dialog button{width:48px;font-size:30px;margin-right:-10px}
+dialog img{display:block;width:min(100%,47svh);height:auto;margin:auto}
+dialog a{width:100%;font-size:16px;min-height:49px;margin-top:16px}
+dialog p{font-size:14px;color:#354362;overflow-wrap:anywhere}
+dialog label{display:block;margin:14px 0}
+textarea{width:100%;height:8em;padding:10px;font-family:inherit;font-size:16px;line-height:1.4;color:var(--ink);border-radius:9px;border:1px solid #7786a3;resize:none;word-break:break-all}
+#status:not(:empty){position:fixed;bottom:24px;left:50%;transform:translateX(-50%);font-weight:500;color:white;background:var(--ink);border-radius:10px;padding:13px 20px;white-space:nowrap}
+@media(max-width:1140px){.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:28px 0 16px}#save{grid-column:1/-1}}
+@media(max-width:900px){
+body{background:radial-gradient(ellipse at 38% 25%,#e0e9ff,transparent 42%),linear-gradient(#fff,#f7f9ff 70%,#fff)}
+main{display:flex;flex-direction:column;justify-content:center;padding:8px 0 26px}
+.sculpture{width:min(96vw,55svh,508px);margin:0 0 12px}
+section{width:min(87vw,480px);margin:0}
+h1{font-size:min(15.35vw,83px)}
+#role{font-size:clamp(19px,5.5vw,27px);margin:10px 0 13px}
+#intro{font-size:clamp(16px,4.45vw,20px);line-height:1.4}
+#save{min-height:56px}
+.actions{margin:24px 0 14px;gap:7px 4px}
+nav{padding-top:9px}
+nav a,nav a:first-child{font-size:16px}
+}
+@media(max-width:480px) and (max-height:710px){
+main{padding-top:3px}.sculpture{width:min(89vw,46svh);margin-bottom:6px}
+#role{margin:7px 0 9px}#save{min-height:50px;font-size:17px}.actions{margin:16px 0 8px;gap:3px}
+button{font-size:15px}
+}
+</style></head>
+<body>
+<main>
+<svg class="sculpture" role="img" aria-label="Interlocking RW monogram in layered cobalt glass and brushed titanium" viewBox="0 0 1090 860">
+<defs>
+<linearGradient id="glass" x1="0" y1=".85" x2=".82" y2=".05">
+<stop stop-color="#001576"/><stop offset=".19" stop-color="#082bf1"/><stop offset=".4" stop-color="#125aff" stop-opacity=".86"/><stop offset=".52" stop-color="#97eaff" stop-opacity=".62"/><stop offset=".53" stop-color="#6fbdff" stop-opacity=".65"/><stop offset=".7" stop-color="#164bfe" stop-opacity=".83"/><stop offset=".96" stop-color="#03129a"/><stop offset="1" stop-color="#3389ff"/>
+</linearGradient>
+<linearGradient id="depth" x1="0" y1="0" x2=".28" y2="1">
+<stop stop-color="#a2fdff"/><stop offset=".13" stop-color="#284dff"/><stop offset=".205" stop-color="#000653"/><stop offset=".36" stop-color="#0617ad"/><stop offset=".42" stop-color="#316aff"/><stop offset=".48" stop-color="#091891"/><stop offset=".58" stop-color="#01023f"/><stop offset=".8" stop-color="#001fbd"/><stop offset=".93" stop-color="#1e8cff"/><stop offset="1" stop-color="#020942"/>
+</linearGradient>
+<linearGradient id="ice" x2=".85" y2=".62">
+<stop stop-color="#fff"/><stop offset=".24" stop-color="#63f1ff"/><stop offset=".39" stop-color="#3068ff"/><stop offset=".59" stop-color="#fff"/><stop offset=".8" stop-color="#4b9bff"/><stop offset="1" stop-color="#e8ffff"/>
+</linearGradient>
+<linearGradient id="alloy" x1=".05" y1=".2" x2=".94" y2=".64">
+<stop stop-color="#303849"/><stop offset=".16" stop-color="#8994ac"/><stop offset=".24" stop-color="#eff6ff"/><stop offset=".39" stop-color="#a0aabb"/><stop offset=".52" stop-color="#4a5367"/><stop offset=".64" stop-color="#a4b0c3"/><stop offset=".8" stop-color="#fbfbfa"/><stop offset=".88" stop-color="#d8dae1"/><stop offset="1" stop-color="#7d889c"/>
+</linearGradient>
+<linearGradient id="side" x2=".05" y2="1">
+<stop stop-color="#7e8da8"/><stop offset=".12" stop-color="#384051"/><stop offset=".4" stop-color="#0b1425"/><stop offset=".71" stop-color="#4e5a73"/><stop offset=".9" stop-color="#152249"/><stop offset="1" stop-color="#000a26"/>
+</linearGradient>
+<linearGradient id="flare"><stop stop-color="#ddffff" stop-opacity="0"/><stop offset=".48" stop-color="#d9ffff" stop-opacity=".35"/><stop offset=".52" stop-color="white"/><stop offset=".63" stop-color="#70ffff" stop-opacity=".6"/><stop offset="1" stop-color="#42fafe" stop-opacity="0"/></linearGradient>
+<pattern id="grain" width="113" height="13" patternTransform="rotate(-30)" patternUnits="userSpaceOnUse">
+<path d="M0 0h39" stroke="#fff" stroke-opacity="0.04" stroke-width=".8"/><path d="M31 1h58" stroke="#192333" stroke-opacity="0.065" stroke-width=".8"/><path d="M5 2h77" stroke="#fff" stroke-opacity="0.09" stroke-width=".8"/><path d="M36 3h96" stroke="#192333" stroke-opacity="0.11500000000000002" stroke-width=".8"/><path d="M10 4h41" stroke="#fff" stroke-opacity="0.14" stroke-width=".8"/><path d="M41 5h60" stroke="#192333" stroke-opacity="0.04" stroke-width=".8"/><path d="M15 6h79" stroke="#fff" stroke-opacity="0.065" stroke-width=".8"/><path d="M46 7h98" stroke="#192333" stroke-opacity="0.09" stroke-width=".8"/><path d="M20 8h43" stroke="#fff" stroke-opacity="0.11500000000000002" stroke-width=".8"/><path d="M51 9h62" stroke="#192333" stroke-opacity="0.14" stroke-width=".8"/><path d="M25 10h81" stroke="#fff" stroke-opacity="0.04" stroke-width=".8"/><path d="M56 11h100" stroke="#192333" stroke-opacity="0.065" stroke-width=".8"/>
+</pattern>
+<filter id="shadow" x="-60%" width="230%" y="-120%" height="380%"><feGaussianBlur stdDeviation="30"/></filter>
+<filter id="light" x="-60%" width="230%" y="-60%" height="230%"><feGaussianBlur stdDeviation="7"/></filter>
+<path id="r" fill-rule="evenodd" clip-rule="evenodd" d="M104 515V93Q104 84 113 84H350C561 84 580 355 405 389L538 588H405L282 403H220V515ZM220 183V306H344C429 306 427 183 345 183Z"/>
+<path id="w" d="M300 323H416L515 600 598 327H682L757 598 838 323H954L814 730H708L637 499 564 730H459Z"/>
+<clipPath id="maskR"><use href="#r"/></clipPath>
+<clipPath id="maskW"><use href="#w"/></clipPath>
+<g id="thickR"><use href="#r" x="16" y="20"/><use href="#r" x="14" y="17.5"/><use href="#r" x="12" y="15"/><use href="#r" x="10" y="12.5"/><use href="#r" x="8" y="10"/><use href="#r" x="6" y="7.5"/><use href="#r" x="4" y="5"/><use href="#r" x="2" y="2.5"/><use href="#r" x="0" y="0"/></g>
+<g id="thickW"><use href="#w" x="24" y="30"/><use href="#w" x="20" y="25"/><use href="#w" x="16" y="20"/><use href="#w" x="12" y="15"/><use href="#w" x="8" y="10"/><use href="#w" x="4" y="5"/><use href="#w" x="0" y="0"/></g>
+</defs>
+<g transform="translate(20 109) skewY(-12) skewX(-4)">
+<g filter="url(#shadow)"><use href="#r" x="66" y="127" fill="#2039a7" opacity=".4"/><use href="#w" x="77" y="124" fill="#15204d" opacity=".37"/></g>
+<g stroke-linejoin="round">
+<use href="#thickR" x="55" y="72" fill="url(#depth)" stroke="#000764" stroke-width="3"/>
+<use href="#r" x="55" y="72" fill="#0a60ff" stroke="#63daff" stroke-width="4"/>
+<use href="#thickR" x="31" y="40" fill="url(#depth)" stroke="url(#depth)" stroke-width="4"/>
+<use href="#r" x="31" y="40" fill="url(#glass)" stroke="#90f6ff" stroke-width="4"/>
+<use href="#thickW" x="32" y="42" fill="url(#side)" stroke="url(#side)" stroke-width="6"/>
+<use href="#w" x="31" y="41" fill="#3b62ff" stroke="#bdfeff" stroke-width="5"/>
+<use href="#thickW" fill="url(#side)" stroke="url(#side)" stroke-width="5"/>
+<use href="#w" fill="url(#alloy)" stroke="#333f57" stroke-width="4"/>
+<g clip-path="url(#maskW)">
+<use href="#w" fill="url(#grain)"/>
+<use href="#w" fill="none" stroke="#f8ffff" stroke-width="8" opacity=".85"/>
+<use href="#r" x="27" y="44" filter="url(#light)" fill="#001374" opacity=".52"/>
+<path d="M602 323 753 753H446Z" fill="#1b49ff" opacity=".07"/>
+<path d="M903 320 760 739" stroke="#222c43" stroke-width="16" opacity=".15" stroke-dasharray="1.5 4"/>
+<path d="M937 339l-29 -10" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M932.6 351.8l-13 -4" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M928.2 364.6l-13 -4" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M923.8 377.4l-13 -4" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M919.4 390.2l-13 -4" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M915 403l-29 -10" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M910.6 415.8l-13 -4" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M906.2 428.6l-13 -4" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M901.8 441.4l-13 -4" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M897.4 454.2l-13 -4" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M893 467l-29 -10" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M888.6 479.8l-13 -4" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M884.2 492.6l-13 -4" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M879.8 505.4l-13 -4" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M875.4 518.2l-13 -4" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M871 531l-29 -10" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M866.6 543.8l-13 -4" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M862.2 556.6l-13 -4" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M857.8 569.4l-13 -4" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M853.4 582.2l-13 -4" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M849 595l-29 -10" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M844.6 607.8l-13 -4" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M840.2 620.6l-13 -4" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M835.8 633.4000000000001l-13 -4" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M831.4 646.2l-13 -4" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M827 659l-29 -10" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M822.6 671.8l-13 -4" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M818.2 684.6l-13 -4" stroke="#3f4861" stroke-width="2" opacity=".8"/><path d="M813.8 697.4000000000001l-13 -4" stroke="#3f4861" stroke-width="2" opacity=".8"/>
+</g>
+<use href="#thickR" fill="url(#depth)" stroke="url(#depth)" stroke-width="4"/>
+<use href="#r" fill="url(#glass)" stroke="#112395" stroke-width="6"/>
+<g clip-path="url(#maskR)">
+<use href="#r" x="20" y="26" fill="none" stroke="#04148d" stroke-width="18" opacity=".54"/>
+<use href="#r" x="24" y="33" fill="none" stroke="#40ecff" stroke-width="3" opacity=".82"/>
+<path d="M95 424 511 129 508 178 96 478Z" fill="#9dafff" opacity=".19"/>
+<path d="M70 205 475 82 58 68Z" fill="#befcff" opacity=".15"/>
+<use href="#r" fill="none" stroke="url(#ice)" stroke-width="11"/>
+<use href="#r" fill="none" stroke="#fff" stroke-width="3"/>
+<path d="M114 504V96H341" stroke="#52e9ff" stroke-width="7" filter="url(#light)" fill="none"/>
+<path d="M114 504V96H341" stroke="#eeffff" stroke-width="2" fill="none"/>
+<path d="M167 426V158H313" fill="none" stroke="#abecff" stroke-width="1.6" opacity=".66"/>
+<path d="M154 479V327" stroke="#f4fcff" stroke-width="18" stroke-dasharray="1.6 7" opacity=".6"/>
+<path class="ray" d="M-420 708-135 0H18L-267 708Z" fill="url(#flare)"/>
+</g>
+</g></g>
+</svg>
+<section>
+<h1>Rob Willhoff</h1>
+<p id="role">AI &amp; Web Project Builder</p>
+<p id="intro">I build websites and explore AI through hands-on projects.</p>
+<div class="actions">
+<a id="save" download="Rob-Willhoff.vcf"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Save Contact</a>
+<button id="share"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6 10H3v12h18V10h-3"/></svg>Share Card</button>
+<button id="showQR" aria-haspopup="dialog" aria-controls="qrDialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 2h7v7H2zM15 2h7v7h-7zM2 15h7v7H2zM15 15h3v3h4v4m-7 0v-1m7-7v1"/></svg>Show QR</button>
+</div>
+<nav aria-label="Personal links">
+<a id="email" aria-label="Email robwillhoff@gmail.com" href="mailto:robwillhoff@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>robwillhoff@gmail.com</a>
+<a id="github" href="https://github.com/robwillhoff-Lab" rel="noreferrer">GitHub<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3H13V13"/></svg></a>
+<a id="constella" href="https://constellaone.com/" rel="noreferrer">ConstellaOne<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3H13V13"/></svg></a>
+</nav>
+</section></main>
+<div id="status" role="status"></div>
+<dialog id="qrDialog" aria-labelledby="qrTitle">
+<header><h2 id="qrTitle">Scan to open card</h2><button aria-label="Close QR code" autofocus>×</button></header>
+<img src="qr.png" width="1060" height="1060" alt="QR code for Rob Willhoff’s personal contact card">
+<p id="address"></p>
+<a href="qr.png" download="Rob-Willhoff-QR.png">Download PNG</a>
+</dialog>
+<dialog id="manual" aria-labelledby="manualTitle">
+<header><h2 id="manualTitle">Copy card link</h2><button aria-label="Close copy dialog">×</button></header>
+<label for="urlField">Select the link and choose Copy.</label>
+<textarea id="urlField" readonly autofocus></textarea>
+</dialog>
+<script>
+const el = id => document.getElementById(id)
+const full = document.querySelector("h1").textContent
+const card = ["BEGIN:VCARD","VERSION:3.0","N:Willhoff;Rob;;;","FN:"+full,"EMAIL;TYPE=INTERNET:"+el("email").textContent,"END:VCARD",""].join("\r\n")
+el("save").href = URL.createObjectURL(new Blob([card],{type:"text/vcard;charset=utf-8"}))
+const cardURL = "https://robwillhoff-lab.github.io/constellaone-concepts/rob-willhoff-personal-card/"
+if (location.protocol === "file:") {
+ const png = Uint8Array.from(atob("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"), c => c.charCodeAt(0))
+ el("qrDialog").querySelector("a").href = URL.createObjectURL(new Blob([png], {type:"image/png"}))
+}
+el("address").textContent = cardURL
+el("urlField").value = cardURL
+for (const [id,trigger] of [["qrDialog","showQR"],["manual","share"]]) {
+  const dialog = el(id)
+  dialog.querySelector("button").onclick = () => dialog.close()
+  dialog.onclose = () => el(trigger).focus({preventScroll:true})
+}
+el("showQR").onclick = () => el("qrDialog").showModal()
+el("urlField").onclick = e => e.target.select()
+let notice
+el("share").onclick = async () => {
+  clearTimeout(notice)
+  el("status").textContent = ""
+  if (navigator.share) {
+    try {
+      await navigator.share({title:full,url:cardURL})
+      return
+    } catch (error) {
+      if (error.name === "AbortError") return
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(cardURL)
+    el("status").textContent = "Card link copied"
+    notice = setTimeout(() => { el("status").textContent = "" }, 2600)
+  } catch {
+    el("manual").showModal()
+    el("urlField").select()
+  }
+}
+
+</script>
+</body></html>
