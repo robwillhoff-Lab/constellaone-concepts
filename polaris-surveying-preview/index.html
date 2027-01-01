@@ -187,6 +187,18 @@ p{margin-bottom:0}
 .heritage .tenure{display:block;color:#18395a;font-weight:700;font-size:1.05rem;margin-bottom:.45rem}
 @media(max-width:720px){.heritage-layout{display:block}.heritage h2{margin-bottom:1.25rem}.heritage-description{padding-left:1rem}.heritage .tenure{font-size:1rem}}
 
+/* Clear service names and survey technology, with a clean hero. */
+.instrument-note{margin-top:1.2rem;background:#edf2ed;border-left:3px solid #d9b944;padding:clamp(1.25rem,3vw,2.5rem)}
+.instrument-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start;gap:1.6rem;margin-bottom:1.4rem}
+.instrument-heading h3{font-size:clamp(1.35rem,2.4vw,2.15rem);line-height:1.1;margin:0;color:#183c62}
+.instrument-heading>p{color:var(--muted);margin:0}
+.instrument-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem}
+.instrument-item{border-top:1px solid #b6c8bf;padding-top:.85rem}
+.instrument-item strong{display:block;color:#183c62;font-size:1rem;margin-bottom:.4rem}
+.instrument-item p{font-size:.89rem;line-height:1.5;color:var(--muted);margin:0}
+@media(max-width:900px){.instrument-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.instrument-heading{grid-template-columns:1fr;gap:.6rem}}
+@media(max-width:380px){.instrument-grid{grid-template-columns:1fr}}
 /* Purposeful, progressive motion and project service explorer. */
 .hero-copy > *{animation:intro-in .8s cubic-bezier(.2,.7,.3,1) both}
 .hero-copy h1{animation-delay:.08s}.hero-copy .intro{animation-delay:.16s}.hero-copy .actions{animation-delay:.24s}
@@ -295,6 +307,28 @@ p{margin-bottom:0}
 @media(max-width:370px){.story-heading .kicker{font-size:.66rem}.story-heading h2{font-size:1.65rem}.story-heading{margin-bottom:.75rem}.story-step{gap:.15rem;grid-template-columns:1.3rem minmax(0,1fr)}.story-step p{font-size:.72rem}.story-step strong{font-size:.9rem}.story-step .num{font-size:.68rem}}
 @media(max-height:610px){.story-motion .story-scroll{height:auto}.story-motion .story-pin{position:relative;min-height:0;padding-block:2.4rem}}
 @media(prefers-reduced-motion:reduce){.story-motion .story-scroll{height:auto}.story-motion .story-pin{position:relative;min-height:0}.story-progress{display:none!important}}
+/* Soft glass surfaces preserve legibility even without backdrop filtering. */
+.service{background:#fbfcf7;border-radius:18px;border-color:#c2d1d4;box-shadow:0 9px 24px #173b6109,inset 0 1px 0 #fff}
+.service:before{height:2px;background:linear-gradient(90deg,#234b76,#dbbb50 42%,#234b7660)}
+.instrument-note{border-radius:16px;box-shadow:0 8px 24px #173b6109,inset 0 1px 0 #fff;border-top:1px solid #d7e2d9;border-right:1px solid #d7e2d9;border-bottom:1px solid #d7e2d9}
+.explorer-control{border-radius:16px;overflow:hidden;box-shadow:0 10px 24px #173b610a}
+.explore-visual{border-radius:16px;box-shadow:0 10px 24px #173b6114}
+@supports(backdrop-filter:blur(10px)){
+ .service{background:linear-gradient(145deg,#ffffffed,#f4f8f1d9);backdrop-filter:blur(10px)}
+ .instrument-note{background:linear-gradient(135deg,#f6faf5e8,#e9f0ede0);backdrop-filter:blur(8px)}
+ .explorer-control{background:linear-gradient(145deg,#fffffffa,#f5f9fde8);backdrop-filter:blur(8px)}
+}
+@supports(-webkit-backdrop-filter:blur(10px)){
+ .service{background:linear-gradient(145deg,#ffffffed,#f4f8f1d9);-webkit-backdrop-filter:blur(10px)}
+ .instrument-note{background:linear-gradient(135deg,#f6faf5e8,#e9f0ede0);-webkit-backdrop-filter:blur(8px)}
+ .explorer-control{background:linear-gradient(145deg,#fffffffa,#f5f9fde8);-webkit-backdrop-filter:blur(8px)}
+}
+/* Text is visible by default. Animate only once each item enters the viewport. */
+@media(prefers-reduced-motion:no-preference) and (min-height:611px){
+ .text-animated{animation:text-rise .66s cubic-bezier(.2,.65,.35,1) both;animation-delay:var(--text-delay,0ms)}
+ @keyframes text-rise{from{opacity:.62;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+
 </style>
 <!-- Design reference: legacy logo source from matching Nextdoor company listing; original JPEG bytes, 237×100. Formation: Colorado state entity ID 19991107392 (June 7, 1999; Good Standing). -->
 </head>
@@ -521,12 +555,12 @@ p{margin-bottom:0}
   <section class="section" id="services" aria-labelledby="services-heading">
     <div class="wrap">
       <div class="headingrow motion-reveal">
-        <div><p class="kicker">What we do</p><h2 id="services-heading">Two core services. One clear conversation.</h2></div>
-        <p>Every site and project has different surveying needs. Tell us what you’re working on, where it is located and what you need to know.</p>
+        <div><p class="kicker">What we do</p><h2 id="services-heading">Surveying services for every stage of your project.</h2></div>
+        <p>From understanding a property to planning and laying out construction, Polaris helps you find the right surveying scope for your site.</p>
       </div>
       <div class="service-grid">
         <article class="service motion-reveal">
-          <div><h3>Land surveying</h3><p>Understand property lines, corners and existing site features to help plan your next project. Our office can help you identify the right survey scope.</p><a href="#project-types">Explore land surveying</a></div>
+          <div><h3>Boundary surveys</h3><p>Locate and document property boundaries, corners and parcel limits, including boundary breakdowns for property and development needs. Clarify a fence, addition, land transaction or improvement.</p><a href="#project-types">Explore boundary surveying</a></div>
           <svg viewBox="0 0 178 155" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
             <g opacity=".23" stroke-dasharray="2 3"><path d="M0 40h178M0 80h178M0 120h178M30 0v155M70 0v155M110 0v155M150 0v155"/></g>
             <path d="m23 42 70-24 67 43-18 65-74 16-47-49z" fill="#cbdacf" fill-opacity=".52"/>
@@ -536,13 +570,34 @@ p{margin-bottom:0}
           </svg>
         </article>
         <article class="service motion-reveal" style="--delay:.12s">
-          <div><h3>Construction surveying</h3><p>Connect project plans to the physical site with surveying information appropriate to your construction scope and schedule.</p><a href="#project-types">Explore construction surveying</a></div>
+          <div><h3>Construction staking &amp; layout</h3><p>Translate plans to the site with building layout, utility staking and field reference points tailored to construction requirements.</p><a href="#project-types">Explore construction surveying</a></div>
           <svg viewBox="0 0 178 155" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
             <g opacity=".26" stroke-dasharray="3 3"><path d="M9 65 90 20l76 43-81 46zM9 86l76 44 81-45M9 107l76 44 81-45"/><path d="M30 53 106 98M50 42l76 45M70 31l76 45M29 77l82-45M48 89l82-46M66 99l83-45"/></g>
             <path d="m46 67 50-28 37 22v37l-51 31-36-24z" fill="#d4e0d5" fill-opacity=".53"/><path d="m46 67 36 23 51-29M82 90v39M62 58l37 23v36M46 85l36 24 51-30M83 26v14m-8-7h16" stroke-width="1.35"/>
             <path d="M30 125h35m-17-10v20m100-24h20m-10-10v20" opacity=".7"/><circle cx="48" cy="125" r="6"/><circle cx="158" cy="111" r="6"/>
           </svg>
         </article>
+        <article class="service motion-reveal" style="--delay:.16s">
+          <div><h3>Topographic mapping</h3><p>Map elevations, contours and existing site features to give your design team a clearer understanding of terrain, grading and site conditions.</p><a href="#project-types">Explore mapping and site planning</a></div>
+          <svg viewBox="0 0 178 155" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M4 28c36 30 65-28 93-8s58 29 77 4M4 50c38 31 65-28 93-8s58 29 77 6M4 72c39 30 65-27 93-8s58 28 77 5M4 94c39 31 65-27 93-7s58 29 77 5M4 116c39 31 65-27 93-7s58 28 77 5M4 138c39 30 65-27 93-7s58 28 77 5" stroke-opacity=".78"/><path d="M90 0v155M0 77h178" stroke-dasharray="3 5" opacity=".45"/><circle cx="90" cy="77" r="5" fill="#f9fcf5"/><path d="M90 67v20M80 77h20"/>
+          </svg>
+        </article>
+        <article class="service motion-reveal" style="--delay:.20s">
+          <div><h3>3D imaging</h3><p>Visualize site conditions in three dimensions to support project planning, design coordination and documentation. Discuss the level of detail and deliverables your project needs.</p><a href="#project-types">Explore imaging and site planning</a></div>
+          <svg viewBox="0 0 178 155" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+            <g opacity=".38" stroke-dasharray="3 3"><path d="M18 105l72-44 73 44-73 43zM18 105V54l72-43 73 43v51M18 54l72 44 73-44M90 98v50"/></g><path d="m29 105 30-17 29-30 28 17 32 28-58 35Z" fill="#d4e0d5" fill-opacity=".6"/><path d="m29 105 60 33 59-35M59 88l58 35M89 58l29 20 20 31M89 58l-1 80M29 105l59-47M59 88l29 17 28-30M88 105l60-2" stroke-width="1"/><g fill="#f9fcf5"><circle cx="29" cy="105" r="3"/><circle cx="59" cy="88" r="3"/><circle cx="89" cy="58" r="3"/><circle cx="116" cy="75" r="3"/><circle cx="148" cy="103" r="3"/><circle cx="90" cy="138" r="3"/></g>
+          </svg>
+        </article>
+      </div>
+      <div class="instrument-note motion-reveal">
+        <div class="instrument-heading"><div><p class="kicker">Survey technology</p><h3>Modern tools. Clearer site information.</h3></div><p>Polaris combines field surveying instruments with mapping and imaging capabilities. The appropriate methods and deliverables depend on the site and your project requirements.</p></div>
+        <div class="instrument-grid">
+          <div class="instrument-item"><strong>GPS surveying</strong><p>Supports positioning and field measurements across the site.</p></div>
+          <div class="instrument-item"><strong>Robotic instruments</strong><p>Support measured site features, reference points and construction layout.</p></div>
+          <div class="instrument-item"><strong>Drone mapping</strong><p>Provides aerial property context where site conditions and project scope make it appropriate.</p></div>
+          <div class="instrument-item"><strong>3D imaging</strong><p>Helps visualize site conditions in three dimensions for project planning and coordination.</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -588,24 +643,24 @@ p{margin-bottom:0}
         <div class="explorer-control" id="project-explorer">
           <div class="project-tabs" aria-label="Project types">
             <button type="button" id="tab-boundary" data-project="boundary">Property boundaries</button>
-            <button type="button" id="tab-terrain" data-project="terrain">Design &amp; site planning</button>
-            <button type="button" id="tab-layout" data-project="layout">Construction layout</button>
+            <button type="button" id="tab-terrain" data-project="terrain">Mapping &amp; 3D imaging</button>
+            <button type="button" id="tab-layout" data-project="layout">Construction staking &amp; layout</button>
             <button type="button" id="tab-commercial" data-project="commercial">Commercial property</button>
           </div>
           <article class="project-panel" id="panel-boundary">
             <p class="tag">For property owners</p>
             <h3>Understand where the property lines are.</h3>
-            <p>Boundary surveying helps identify and document property lines and corners. It can be a useful starting point when planning a fence, addition or property-related transaction.</p>
+            <p>Boundary surveying helps identify and document property lines, corners and parcel limits. Boundary breakdowns help clarify how property is divided or understood for transactions, improvements or development.</p>
             <p><strong>Have ready:</strong> the property address or parcel number, what you're planning, existing survey records if available, and any specific boundary questions.</p>
             <p class="ask"><strong>Ask Polaris about:</strong> boundary survey scope, parcel corners or limits, and existing survey records.</p>
             <a class="project-cta" href="#contact">Ask about your property →</a>
           </article>
           <article class="project-panel" id="panel-terrain">
             <p class="tag">For engineers &amp; designers</p>
-            <h3>Know the terrain before the design.</h3>
-            <p>Topographic surveying typically documents elevations and existing site features, helping designers understand the land's shape and conditions before planning.</p>
+            <h3>Understand the site in two and three dimensions.</h3>
+            <p>Topographic mapping documents elevations, contours and existing site features. 3D imaging and project-dependent drone mapping provide additional site context to inform planning and design. Discuss the appropriate deliverables for your project.</p>
             <p><strong>Have ready:</strong> the site location, project concept, limits of the area, available plans and the information your design team needs.</p>
-            <p class="ask"><strong>Ask Polaris about:</strong> topographic survey scope, elevations and existing site features.</p>
+            <p class="ask"><strong>Ask Polaris about:</strong> topographic mapping, 3D imaging, elevations, existing site features and required deliverables.</p>
             <a class="project-cta" href="#contact">Discuss your site plan →</a>
           </article>
           <article class="project-panel" id="panel-layout">
@@ -613,7 +668,7 @@ p{margin-bottom:0}
             <h3>Translate plans into field reference points.</h3>
             <p>Construction surveying helps establish reference locations and elevations so project teams can relate planned work to the actual site. The appropriate layout requirements depend on the project.</p>
             <p><strong>Have ready:</strong> current design plans, location, scope, construction schedule and the layout or verification needs you want to discuss.</p>
-            <p class="ask"><strong>Ask Polaris about:</strong> construction staking, layout, control or verification requirements appropriate to your site and schedule.</p>
+            <p class="ask"><strong>Ask Polaris about:</strong> building layout, utility staking, construction control and verification requirements appropriate to your site and schedule.</p>
             <a class="project-cta" href="#contact">Discuss construction surveying →</a>
           </article>
           <article class="project-panel" id="panel-commercial">
@@ -720,6 +775,25 @@ p{margin-bottom:0}
     },{threshold:.12});
     document.documentElement.classList.add('motion-ready');
     document.querySelectorAll('.motion-reveal').forEach(function(e){observer.observe(e);});
+  }
+  // Text motion is independent of the survey camera. Content is always readable,
+  // with no JS or on a short/reduced-motion viewport.
+  if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+     && !window.matchMedia('(max-height:610px)').matches){
+    var textObserver=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('text-animated');
+          textObserver.unobserve(entry.target);
+        }
+      });
+    },{threshold:.14});
+    var selector='.band p,.citylist li,.story-heading h2,.story-heading .kicker,.heritage h2,.heritage .kicker,.heritage-description,.headingrow h2,.headingrow .kicker,.headingrow>p,.service h3,.service p,.instrument-heading h3,.instrument-heading .kicker,.instrument-heading>p,.instrument-item strong,.instrument-item p,.project-panel h3,.project-panel p,.audience-item h3,.audience-item p,.prepare-copy h2,.prepare-copy p,.checklist strong,.checklist span span,.faq-copy h2,.faq-copy p,.faq-list summary,.contact h2,.contact .kicker,.contact .wrap>div>p,.contact-info a,.contact-note';
+    document.querySelectorAll(selector).forEach(function(el){
+      // Body lines trail headings slightly; no invisible pre-reveal state.
+      if(el.matches('p:not(.kicker),.instrument-item p,.checklist span span,.contact-info a'))el.style.setProperty('--text-delay','65ms');
+      textObserver.observe(el);
+    });
   }
 })();
 </script>
