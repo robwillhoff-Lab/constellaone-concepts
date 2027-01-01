@@ -323,11 +323,12 @@ p{margin-bottom:0}
  .instrument-note{background:linear-gradient(135deg,#f6faf5e8,#e9f0ede0);-webkit-backdrop-filter:blur(8px)}
  .explorer-control{background:linear-gradient(145deg,#fffffffa,#f5f9fde8);-webkit-backdrop-filter:blur(8px)}
 }
-/* Text is visible by default. Animate only once each item enters the viewport. */
+/* Text stays readable by default, then slides in from the left once on scroll. */
 @media(prefers-reduced-motion:no-preference) and (min-height:611px){
- .text-animated{animation:text-rise .66s cubic-bezier(.2,.65,.35,1) both;animation-delay:var(--text-delay,0ms)}
- @keyframes text-rise{from{opacity:.62;transform:translateY(8px)}to{opacity:1;transform:none}}
+ .text-animated{--text-slide:-22px;animation:text-slide-in .72s cubic-bezier(.2,.7,.3,1) both;animation-delay:var(--text-delay,0ms)}
+ @keyframes text-slide-in{from{opacity:.66;transform:translate3d(var(--text-slide),0,0)}to{opacity:1;transform:none}}
 }
+@media(max-width:760px){.text-animated{--text-slide:-12px}}
 
 </style>
 <!-- Design reference: legacy logo source from matching Nextdoor company listing; original JPEG bytes, 237×100. Formation: Colorado state entity ID 19991107392 (June 7, 1999; Good Standing). -->
@@ -787,11 +788,14 @@ p{margin-bottom:0}
           textObserver.unobserve(entry.target);
         }
       });
-    },{threshold:.14});
+    },{threshold:.07,rootMargin:'0px 0px 12px 0px'});
     var selector='.band p,.citylist li,.story-heading h2,.story-heading .kicker,.heritage h2,.heritage .kicker,.heritage-description,.headingrow h2,.headingrow .kicker,.headingrow>p,.service h3,.service p,.instrument-heading h3,.instrument-heading .kicker,.instrument-heading>p,.instrument-item strong,.instrument-item p,.project-panel h3,.project-panel p,.audience-item h3,.audience-item p,.prepare-copy h2,.prepare-copy p,.checklist strong,.checklist span span,.faq-copy h2,.faq-copy p,.faq-list summary,.contact h2,.contact .kicker,.contact .wrap>div>p,.contact-info a,.contact-note';
     document.querySelectorAll(selector).forEach(function(el){
+      // Never replay a visible item at initial render or on a deep-linked page.
+      var bounds=el.getBoundingClientRect();
+      if(bounds.height && bounds.bottom>0 && bounds.top<window.innerHeight)return;
       // Body lines trail headings slightly; no invisible pre-reveal state.
-      if(el.matches('p:not(.kicker),.instrument-item p,.checklist span span,.contact-info a'))el.style.setProperty('--text-delay','65ms');
+      if(el.matches('p:not(.kicker),.instrument-item p,.checklist span span,.contact-info a'))el.style.setProperty('--text-delay','90ms');
       textObserver.observe(el);
     });
   }
