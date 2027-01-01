@@ -186,6 +186,66 @@ p{margin-bottom:0}
 .heritage-description{font-size:1rem;line-height:1.6;color:#455c70;padding:0 0 0 1.15rem;border-left:4px solid var(--accent);max-width:590px}
 .heritage .tenure{display:block;color:#18395a;font-weight:700;font-size:1.05rem;margin-bottom:.45rem}
 @media(max-width:720px){.heritage-layout{display:block}.heritage h2{margin-bottom:1.25rem}.heritage-description{padding-left:1rem}.heritage .tenure{font-size:1rem}}
+
+/* Purposeful, progressive motion and project service explorer. */
+.hero-copy > *{animation:intro-in .8s cubic-bezier(.2,.7,.3,1) both}
+.hero-copy h1{animation-delay:.08s}.hero-copy .intro{animation-delay:.16s}.hero-copy .actions{animation-delay:.24s}
+@keyframes intro-in{from{opacity:.58;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero-trace{stroke-dasharray:1;stroke-dashoffset:0;animation:trace-in 2.2s .35s cubic-bezier(.35,.1,.3,1) both}
+@keyframes trace-in{from{stroke-dashoffset:1;opacity:.35}to{stroke-dashoffset:0;opacity:.8}}
+.motion-reveal{opacity:1;transform:none}
+.motion-ready .motion-reveal.in-view{animation:reveal-in .72s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--delay,0s)}
+@keyframes reveal-in{from{opacity:.73;transform:translateY(14px)}to{opacity:1;transform:none}}
+.service{transition:box-shadow .25s,border-color .25s}
+@media(hover:hover){.service:hover{border-color:#7c99b1;box-shadow:0 12px 30px #173b6112}}
+.explorer{position:relative;background:#e9eef2;border-block:1px solid #d0dbe0}
+.explorer .kicker{color:#365d82}.explorer h2{max-width:24ch}
+.explorer .headingrow{margin-bottom:2.6rem}
+.explorer-layout{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:1rem;align-items:stretch}
+.explore-visual{background:#0d263e;color:white;position:relative;min-height:390px;overflow:hidden;padding:clamp(1.45rem,3vw,2.8rem);display:flex;flex-direction:column;justify-content:space-between}
+.explore-visual:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,#274b63 0,transparent 60%);pointer-events:none}
+.visual-header{position:relative;display:flex;justify-content:space-between;gap:.6rem;align-items:center;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:#d5e4ee;font-weight:670}
+.visual-header span:last-child{color:#f2cf46;white-space:nowrap}
+.plot{width:100%;height:auto;max-height:320px;margin:auto 0;position:relative}
+.plot .terrain{opacity:.3;transition:opacity .3s}
+.plot .diagram-layer{opacity:.36;transition:opacity .3s}
+.explore-visual[data-active="boundary"] .boundary,
+.explore-visual[data-active="terrain"] .terrain,
+.explore-visual[data-active="layout"] .layout,
+.explore-visual[data-active="commercial"] .boundary,
+.explore-visual[data-active="commercial"] .commercial{opacity:1}
+.explore-visual[data-active="boundary"] .boundary .trace,
+.explore-visual[data-active="terrain"] .terrain .trace,
+.explore-visual[data-active="layout"] .layout .trace,
+.explore-visual[data-active="commercial"] .commercial .trace{stroke-dasharray:1;stroke-dashoffset:0;animation:trace-in .9s ease both}
+.visual-foot{position:relative;display:flex;gap:.6rem;align-items:center;font-size:.79rem;color:#bdcfdb}
+.visual-foot:before{content:"";width:8px;height:8px;background:var(--accent);border-radius:50%;flex:none}
+.explorer-control{background:#fff;border:1px solid #cad6e1;min-width:0;display:flex;flex-direction:column}
+.project-tabs{display:none;gap:0;border-bottom:1px solid #d1dce5;min-width:0}
+.enhanced .project-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.project-tabs button{font:inherit;min-height:64px;padding:.95rem .65rem;border:0;border-right:1px solid #d1dce5;border-bottom:3px solid transparent;background:#f4f7f9;color:#446175;text-align:left;line-height:1.35;cursor:pointer;transition:background .2s,color .2s;font-size:.86rem;font-weight:700}
+.project-tabs button:last-child{border-right:0}.project-tabs button[aria-selected="true"]{background:white;border-bottom-color:#d9b731;color:#173b61}
+.project-tabs button:hover{background:#e8eef2}.project-tabs button:focus-visible{outline-offset:-4px}
+.project-panel{padding:clamp(1.45rem,3vw,2.8rem);min-width:0;border-bottom:1px solid #dce3e8}
+.project-panel:last-child{border-bottom:0}.project-panel[hidden]{display:none}
+.enhanced .project-panel:not([hidden]){animation:intro-in .42s ease both}
+.project-panel .tag{margin-bottom:.9rem;color:#426a8d;font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;font-weight:750}
+.project-panel h3{font-size:clamp(1.65rem,2.65vw,2.7rem);margin-bottom:1rem;line-height:1.06}
+.project-panel p{margin:0 0 .9rem;font-size:1rem;color:#4b5e6e;max-width:60ch;line-height:1.6}
+.project-panel strong{color:#1c3b5a}
+.project-panel .ask{font-size:.91rem;line-height:1.5;padding-top:.85rem;border-top:1px solid #d8e1e7;margin-top:1.35rem;color:#395471}
+.project-panel .project-cta{font-size:.88rem;display:inline-block;color:#173b61;font-weight:720;text-decoration:underline;text-decoration-color:#af942e;text-underline-offset:4px;padding-block:.4rem}
+.faq{background:#fffefa}.faq-layout{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.faq-copy p:not(.kicker){font-size:1.04rem;color:var(--muted);max-width:32ch}
+.faq-list{border-top:1px solid #b8c8ce}.faq-list details{border-bottom:1px solid #c9d7da}
+.faq-list summary{display:flex;justify-content:space-between;align-items:center;gap:1.2rem;list-style:none;cursor:pointer;min-height:65px;padding:1rem .2rem;font-size:clamp(1.03rem,1.45vw,1.22rem);font-weight:680;color:#183b5e}
+.faq-list summary::-webkit-details-marker{display:none}.faq-list summary::after{content:"+";font-size:1.7rem;color:#416786;font-weight:400;line-height:1}
+.faq-list details[open] summary::after{content:"−"}.faq-list details p{padding:0 1.8rem 1.4rem .2rem;color:#506774;line-height:1.65;max-width:70ch}
+.faq-list details[open] p{animation:intro-in .35s ease both}
+@media(max-width:960px){.explorer-layout{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.project-tabs button{font-size:.8rem;padding:.75rem .55rem}}
+@media(max-width:720px){.explorer-layout,.faq-layout{grid-template-columns:1fr;gap:1rem}.explore-visual{min-height:264px;padding:1.3rem}.plot{max-height:240px}.enhanced .project-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.project-tabs button{min-height:58px;overflow-wrap:anywhere;line-height:1.3}.project-panel{padding:1.4rem}.faq-layout{gap:1.7rem}.faq-list summary{min-height:62px}.explorer .headingrow{margin-bottom:1.6rem}.visual-header{font-size:.66rem}}
+@media(max-width:360px){.project-tabs button{font-size:.76rem;padding:.6rem .42rem}.visual-header{letter-spacing:.055em}.project-panel h3{font-size:1.65rem}}
+@media(prefers-reduced-motion:reduce){.hero-trace,.trace{stroke-dashoffset:0!important}html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 </style>
 <!-- Design reference: legacy logo source from matching Nextdoor company listing; original JPEG bytes, 237×100. Formation: Colorado state entity ID 19991107392 (June 7, 1999; Good Standing). -->
 </head>
@@ -196,11 +256,11 @@ p{margin-bottom:0}
   <div class="header wrap">
     <a class="brand" href="#top" aria-label="Polaris Surveying home"><img width="237" height="100" alt="Polaris Surveying, Inc. legacy logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCABkAO0DASIAAhEBAxEB/8QAGwAAAQUBAQAAAAAAAAAAAAAAAAEEBQYHAgP/xABEEAABAwMABAkKAwYGAwEAAAABAAIDBAURBhIhMRMVFiJBUYGRkwcUMlVhZXGU0eEjVNJCUlaSocEXJENTYnJFc4Ox/8QAGgEBAQEBAQEBAAAAAAAAAAAAAAEDAgUEBv/EACARAQEAAgMAAgMBAAAAAAAAAAABAhEDEiEEMRNBUSL/2gAMAwEAAhEDEQA/AL8lSd6ECoSIQKkQuXO1WknYBv8AYoO0LPqzyh1MVXNHBRwOja4hrnOOSAk5fXQjZa4tu45croaEhZ03yi1gfiS3wjrAc4FW+yX2mvNE6ohOpqHEjXfsH2+xNCVSqp3bTqhonuipGGqkbsJacNB+Kr8vlDuRcdSCnYO0poaYhUG3eUJ7pGtuFMxrD/qRnd2Kx3y/Mttm8/g1ZdfAiBOx2Us0JtCotn02r7pdIKNtDA3hXbXBzjqjrV5GcDOM+xLNBUKOvtyFqtk1XsJYNjT0noVKHlEryMigp8DfznJPRoyFUdGNLpbzcTSVEEcJLNZpaScq1vcGMLnHYBkpfB2hZ7UeUOpbUSNgo4HRBxDS5zslJy+unqqM9rk1+xoaFnjPKLViTE1BCGjeGudn+qs1JpLS1VlmuLDhsDeew9B6EsonULO4PKDXzzxxNoINaRwaAHO6disF60tpbOBC9vDVeOdGw7Gn2pq7FkQs5d5RqzOW0NOB0ZeUg8o1b+Spv53K3HQ0dKonR+4VF0tUdZUwtidIea1h6O1Sq5GP6lD/ABHVfLP/AFI1KD+I6n5Z/wCpePAWL8/XfKN/WjgLH+frvlG/rW2ke2pQfxHU/LP/AFI1KD+I6n5Z/wCpePAWP8/XfKN/WjgLH+fr/lG/rU1B7cHQfxFU/LP/AFJ5R8BSUdZXU94nqnws1WsfG5gy7YN5PUo3gLH+fr/lG/rUpV2gcUw09pqGVcUr+FkkOIz7G4z0be9c5KrUZDZmOcC4a2sR1q6s09omRNYyz7A0AZePoovRxlBbLtPx2+NuozmNPOBz8FauPNFMelBu/wBs/RTL3wUivnrNJLlwtPRYJ5oZE3YPiU9ucNVo5aY7fwmrPW/iTEHc0bA3KuUOlWjkDdWGojjH/FhH9lD6Q1Nh0haxkVexlS30HOzg+w7FzbYK5olbKW63cQ1bvwmt1tQ7NZaJW2yz0lufw9NBFCxu0kDKzh+j91p5NaKMSY2iSGQfVedVS3KRo8/qNVrdwmkyB3ZXV1kGM+p5xJwA/CLjqDpIUxfZpoLTbLXKTmJhkeOrJ2BSmjlLo7S1MclTXsqqv9kYIY09qjrva7jcLpU1WpERI/Z+I3cN2Nqls3oSvk3oNapqa94wI26jO3f/APi0IlZFFaLzAwsheGNO8NmaP7pTb76N9Q7xx9VctWif8pFeT5vQMJ289w6+pVeJtKzR6ocZozVyTNDWA7Q0ZyU4qLHc6mcOIbITgAmUEn4bVN6T2Sit2jbHR07G1DXsa6Qb9xysbyzCzG/dXXiq2itNvutNVA6ojeM4PR0/0WnaWXNtJo7LNG7nTtDYyPas1ttmr7pG99HBwoYcOx0ZVjudrv8AX2igo3Ub80zSHbRzj0LXkyxtiRUIHMjnje9us1rg4jOMq7cvaNrdVlnxgbMvH0XGjuhcj/ODdoCxpbiMHf8AFMrnoNcKeQmkxUR9AzhyXPC+URlUa3SS4ulpqLadgbE3YPiVKXmjfo9o3HQPkBqax/CS43ao6F4UujOkkTgyOOWFriMlr8J/pLYbtcLg3zele+CCNscbid+N5UuU+tiN0GoPPNII5HNyynaZHfHo/qu9INGbpFcJ6hsTqhkri8PYcntCkqOw3ag0aqIYKdwraqUa2qcFjB91HcQ6UdDKnxEuXvlFejfJTTh2rqvadzm/2Vt0ev1LV1sVJcbbTF0pDRKxmMfEKMbohfZJOdSHJ3ucQrbovoaLZMysrntkqW+gxvos+q0uUygtUcTImBjGhrGjAA3AL1XOCF0uBlfI/wB+WrxknI/35avGVZ7u5Hd3LbV/qLNyP992rxkcj/fdq8ZVju7kdg7k1f6LRyO992nxknI7O3ju1eMqx2DuS9g7lLjv9izDQ/G6+Wrxkcjz68tXjKs9g7knYO5XV/os/I8+vLV4yXkfn/zlqP8A9lV+wdyXsHcmrf2LQNEXgbL9awP/AHrnkf77tPjqs9g7kdg7lOgs/JD35avGXTND4dUmW920H/hIDlVbsHcju7lMsLZ4bXRugDiARXRkHaCG5BRyAf8AnI/5Somx6TVlqcI3kzU53xuO0fBX+13ejukIfTS5djbGfSHYvG+Vn8nhu59NcdVXrdolDbLhDPU10JDDrah2E96eaZyMqbGY6eRk0hladSMhxxt6k/u1hpLvK2SofK1zG6oDDjKrsNNSWW5mupy99FG8QPkec6zz1ewYXHDnOazkt9hfEZo1cqqwVUsrqKokhezDm6p39asH+ItMNht0uf8AsFF3TSi7Us89HJHTOBBGuGHntI2EdiqrI5J5RHEwvkcdjWjOV7HHO03kzq+/4jU+cCglHT6QUlaNKJ7zOG0tqlEf7UjngNChrBoKXas925o3iAHafir3TU8VNCIoI2xsbua0K5TEdDGRuz14XWqOoJQEq46wc49gRgdQXSE6wJqhKEIVkkAlQhUYxx57qtfy33Rx57qtfy33UVg9RRg9RX09I5SvHnuq1/LfdHHnuq1/LfdRWD1FGD1FOuIlePPdVr+W+6OPPdVr+W+6isHqKMFOuKpXjz3Va/lvujjz3Va/lvuorBRgp1xErx57qtfy33Rx57qtfy33UVg9R7kYPUU64iV4891Wv5b7o4891Wv5b7qKwepGD1J1xErx57qtXy33Rx57qtXy33UVg9RRg9RTpiJXjz3Vavlvuntqv9S2vhbS2+3xySODcx0+HYzt6VXcHqKs+g1GJLm+slHMpm5BP7x2AL5vk9cOO2rPteLhNIGNp4dk82wf8B0u7FC6YUzKXRZsEY5rZG9p25Pap+lhcZHTvH4r/wCg6l53qyC72t1KZTEdbWa4dY614PxZleSdZ41t8ZoHm5W8QuyamlGYyf22fu/EK1+TcUklLU/hM86jf6ZG3VO5VO42m4WKrb5xEW6py149F3apPRS4x0WkMMudWGrBjkb+647v6r9Brxk1MDp6UqAdiAcrjQEqRCoVCRCBUIQgEIQggeR1g9XM8R/1RyOsHq5niP8AqpxKmxBcjrB6uZ4j/qjkdYPVzPEf9VOoTYguR1g9XM8R/wBUcjrB6uZ4j/qp1CboguR1g9XM8R/1RyOsHq5niP8AqpsnBTOS72+J5ZJWQNcNhBduT0MOR1g9XM8R/wBUcjrB6uZ4j/qn3HFu1Q7z2DVJwDrbynE9TBTxcLPKyOP94nYr6InkfYPVzPEf9UcjrB6uZ4j/AKp8672+PVMlZC0OGs3Lt4Sw3W31EgZFWQPd1B4T0MOR1g9XM8R/1RyO0f8AVzPEf9VJR3CkkqHwMqIzK3IczW2jG9cca0HP/wA5DhnpHW3J6GHI+werWeI/6r3o7RR0AfFRU7YIicnBzrHtXrx3a/z9P/Ouo7rQSv1YqyF7t+A9Y8vH+SdasujqOMNG3f19a7TIXW3lr3tq4tVuA5wdsb1LptzoSWjzuLLxkc/eOtXj4scJ/kt29aqkgrIHQ1ETZI3bCHKiX3Quel/zFnJkja7X4I+k0jqV5nrqWnja+eeONjvRJdsPakmrqWnhbJPUxxscMtJdvHWtfUcWit8+tkFQWlr3MGu0jBB6QU+HSmVHcKKrJFJUQykbcMP9V7zzxU0Rknkaxgxz3bAoPZCZtudEdUCqh54y3nYyF1NW01PG1808UbH+iSdhTQdZHWjKbTVtLBCJJqiNkbm5Di7GR1hedJcqKsOrS1UUrsZw0oHqVcjpXSAQhCDlKEICBUIQgEiVCBtWlopZtcuDeDdkt3gYWO1UNPDUNkopH1TCc4kiOe1bSWg715ilgH+jH/IFZdDMq621Ndo9S1dPbRTiGV3CMZnLs452D8E+vt+ZebJFbqSkqXVDi0FpZgDC0PUAGBsxsXIhja7LWNB6wArtGV3e31FLXWqmdTiWVkLcxkZDiXE4K8rnIZ62KOptcdqMTsufDEdvctZdDG5wc5jSR042odDG/wBNjXf9hlOwzPSWjltdyp7lby8MqIshwbtJxg59pXcNodS6C1dXJGeHqnNIyMnVDlpDoY3jDmNcOojKUxNIDS0avVjYnYZTZX2qGNnGcIeADloiOe9PtKqChba6C6WqJ8IeeDDWtwSMbytG82g/2Y/5AldBE5oa5jSwfslowpsUC4WqOg0AaIoy6Wd7HyOA2k5UDNRmsntUBDm68LWOdq+jtK14xMLAxzWuaOggYSebxZB4NmRu5o2KzIZLf7fdLZq0FU981O0l0ThkjH9k9uEDobzBUXqnnnoDEzg9QbGjVC050UbwA9jXAfvDKHRRvbqvYHN6iMhOwoFFfLbQ3QcTWhzo5XNa6cg7M9XUp3TwF2jM7WjW57MADJ3qwtp4WjDYmNGc4DQF06NrhhzQ4dRGVNqx+ajdU8TwFrmB8QY46u7nnavXSC3XO1tZQVL3zUwOtE4ZI+y1nzeEYxEzZu5o2JXRRv8ATY13xGVewy+4U8kdxoai7QTT27gGaoYDsGqNnsVhstx0cgmq6mhpJYjHHrGTgycgfuq3uiY5uq5oLR0EbEjKeGMEMjY0HeA0DKm9jmknZU00c0edSRoc3IxsK9kNAaMDYAlUAhCECFAQhAqEIQCEIQCRCFAqEIVCIQhQCEIQKhCFQiEIUAhCFQIQhAIQhQCEIVCpEIQKhCEH/9k="></a>
     <nav class="nav" aria-label="Main navigation">
-      <a href="#services">Services</a><a href="#who-we-help">Who we help</a><a href="#prepare">Plan your project</a><a class="nav-cta" href="#contact">Contact Polaris</a>
+      <a href="#services">Services</a><a href="#who-we-help">Who we help</a><a href="#project-types">Plan your project</a><a class="nav-cta" href="#contact">Contact Polaris</a>
     </nav>
     <details class="mobile-nav">
       <summary>Menu <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg></summary>
-      <nav class="mobile-links" aria-label="Mobile navigation"><a href="#services">Services</a><a href="#who-we-help">Who we help</a><a href="#prepare">Plan your project</a><a href="#contact">Contact Polaris</a></nav>
+      <nav class="mobile-links" aria-label="Mobile navigation"><a href="#services">Services</a><a href="#who-we-help">Who we help</a><a href="#project-types">Plan your project</a><a href="#contact">Contact Polaris</a></nav>
     </details>
   </div>
 </header>
@@ -259,7 +319,7 @@ p{margin-bottom:0}
              <path d="M-55 651c179-75 212-49 292-26s141-3 194-20 169 48 266-2 78-29 106-33"/>
              <path d="M-55 670c183-76 216-50 296-26s142-3 194-20 168 49 264-2 74-29 104-33"/>
             </g>
-            <g fill="none" stroke="#d4e3cf" stroke-width="1" opacity=".65"><path d="M108 470 305 427 611 488"/><circle cx="108" cy="470" r="5"/><circle cx="305" cy="427" r="5"/><circle cx="611" cy="488" r="5"/><path d="M108 456v28m-14-14h28M305 413v28m-14-14h28M611 474v28m-14-14h28" stroke-dasharray="2 2"/></g>
+            <g fill="none" stroke="#d4e3cf" stroke-width="1" opacity=".65"><path class="hero-trace" pathLength="1" d="M108 470 305 427 611 488"/><circle cx="108" cy="470" r="5"/><circle cx="305" cy="427" r="5"/><circle cx="611" cy="488" r="5"/><path d="M108 456v28m-14-14h28M305 413v28m-14-14h28M611 474v28m-14-14h28" stroke-dasharray="2 2"/></g>
             <ellipse cx="465" cy="672" rx="143" ry="12" fill="#092b32" opacity=".53"/>
             <!-- Original vector illustration; no real project is represented. -->
             <g transform="translate(437 269)">
@@ -307,20 +367,20 @@ p{margin-bottom:0}
     </ul></div>
   </section>
   <section class="heritage" aria-labelledby="heritage-heading">
-    <div class="wrap heritage-layout">
+    <div class="wrap heritage-layout motion-reveal">
       <div><p class="kicker">Colorado roots</p><h2 id="heritage-heading">A local team with a long history.</h2></div>
       <p class="heritage-description"><strong class="tenure">Established in 1999. Based in Colorado Springs.</strong>Polaris Surveying is based in Colorado Springs, providing land and construction surveying for contractors, engineers and property owners. Start by telling us about your site or project.</p>
     </div>
   </section>
   <section class="section" id="services" aria-labelledby="services-heading">
     <div class="wrap">
-      <div class="headingrow">
+      <div class="headingrow motion-reveal">
         <div><p class="kicker">What we do</p><h2 id="services-heading">Two core services. One clear conversation.</h2></div>
         <p>Every site and project has different surveying needs. Tell us what you’re working on, where it is located and what you need to know.</p>
       </div>
       <div class="service-grid">
-        <article class="service">
-          <div><h3>Land surveying</h3><p>Contact Polaris about your land or property, including boundary or topographic survey questions.</p><a href="#contact">Discuss land surveying</a></div>
+        <article class="service motion-reveal">
+          <div><h3>Land surveying</h3><p>Understand property lines, corners and site features for planning and property-related questions. Ask Polaris about the survey scope that fits your project.</p><a href="#project-types">Explore land surveying questions</a></div>
           <svg viewBox="0 0 178 155" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
             <g opacity=".23" stroke-dasharray="2 3"><path d="M0 40h178M0 80h178M0 120h178M30 0v155M70 0v155M110 0v155M150 0v155"/></g>
             <path d="m23 42 70-24 67 43-18 65-74 16-47-49z" fill="#cbdacf" fill-opacity=".52"/>
@@ -329,8 +389,8 @@ p{margin-bottom:0}
             <g fill="#f9fcf5" stroke-width="1.6"><circle cx="23" cy="42" r="4"/><circle cx="93" cy="18" r="4"/><circle cx="160" cy="61" r="4"/><circle cx="142" cy="126" r="4"/><circle cx="68" cy="142" r="4"/><circle cx="21" cy="93" r="4"/><circle cx="91" cy="82" r="4"/></g>
           </svg>
         </article>
-        <article class="service">
-          <div><h3>Construction surveying</h3><p>Contact Polaris about surveying requirements for your construction project.</p><a href="#contact">Discuss construction surveying</a></div>
+        <article class="service motion-reveal" style="--delay:.12s">
+          <div><h3>Construction surveying</h3><p>Connect project plans to the physical site with surveying information appropriate to your construction scope and schedule.</p><a href="#project-types">Explore construction surveying questions</a></div>
           <svg viewBox="0 0 178 155" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
             <g opacity=".26" stroke-dasharray="3 3"><path d="M9 65 90 20l76 43-81 46zM9 86l76 44 81-45M9 107l76 44 81-45"/><path d="M30 53 106 98M50 42l76 45M70 31l76 45M29 77l82-45M48 89l82-46M66 99l83-45"/></g>
             <path d="m46 67 50-28 37 22v37l-51 31-36-24z" fill="#d4e0d5" fill-opacity=".53"/><path d="m46 67 36 23 51-29M82 90v39M62 58l37 23v36M46 85l36 24 51-30M83 26v14m-8-7h16" stroke-width="1.35"/>
@@ -340,21 +400,104 @@ p{margin-bottom:0}
       </div>
     </div>
   </section>
+  
+  <section class="section explorer" id="project-types" aria-labelledby="project-heading">
+    <div class="wrap">
+      <div class="headingrow motion-reveal">
+        <div><p class="kicker">Find your starting point</p><h2 id="project-heading">What are you planning?</h2></div>
+        <p>These are common reasons to consult a surveyor. Choose the starting point that fits your project, then contact Polaris to confirm the scope and availability for your site.</p>
+      </div>
+      <div class="explorer-layout motion-reveal">
+        <div class="explore-visual" data-active="boundary">
+          <div class="visual-header"><span>From points to plans</span><span>Surveying explained</span></div>
+          <svg class="plot" viewBox="0 0 440 326" role="img" aria-label="Illustration of a property perimeter, elevation contours and a proposed building footprint; not a survey or real property plan.">
+            <defs><pattern id="plot-grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#8ba9bd" stroke-opacity=".16" stroke-width=".7"/></pattern></defs>
+            <rect x="12" y="12" width="416" height="302" rx="1" fill="url(#plot-grid)" stroke="#526f8c" stroke-width="1"/>
+            <g class="terrain diagram-layer" fill="none" stroke="#9ab9be" stroke-width="1.6">
+              <path class="trace" pathLength="1" d="M24 221C106 276 127 168 187 170s81 83 143 32 65-115 84-95"/>
+              <path class="trace" pathLength="1" d="M24 246C113 300 138 195 191 195s76 84 144 32 66-117 79-88"/>
+              <path d="M24 193C94 250 115 144 186 145s88 80 143 30 64-109 85-88M24 163C86 225 110 115 185 118s88 84 140 28 59-101 89-86M24 139C82 208 95 92 183 91s86 76 135 26 60-97 96-82"/>
+              <path d="M24 276C115 330 162 222 192 221s77 86 143 30 68-111 79-79"/>
+              <g stroke="none" fill="#c2dae5" font-size="10" font-family="system-ui,sans-serif"><text x="43" y="131">Contour</text><text x="299" y="264">Elevation lines</text></g>
+            </g>
+            <g class="boundary diagram-layer" fill="none" stroke="#f2cf46">
+              <path d="M67 87 298 62 374 217 122 270Z" fill="#f2cf4611" stroke="none"/>
+              <path class="trace" pathLength="1" d="M67 87 298 62 374 217 122 270Z" stroke-width="2.4" stroke-linejoin="round"/>
+              <g fill="#0d263e" stroke-width="2"><circle cx="67" cy="87" r="5"/><circle cx="298" cy="62" r="5"/><circle cx="374" cy="217" r="5"/><circle cx="122" cy="270" r="5"/></g>
+              <g stroke="none" fill="#f2cf46" font-size="10" font-family="system-ui,sans-serif"><text x="70" y="73">Boundary line</text><text x="95" y="288">Corner point</text></g>
+            </g>
+            <g class="layout diagram-layer" fill="none" stroke="#ecf5fa" stroke-width="1.8">
+              <path class="trace" pathLength="1" d="M169 120h109v87H169Z"/>
+              <path d="M169 142h109m-109 43h109m-87-65v87m65-87v87" stroke="#b8d2dd" stroke-dasharray="4 5" stroke-width="1"/>
+              <g fill="#0d263e" stroke="#edf5f8" stroke-width="1.4"><path d="M163 120h12m-6-6v12M272 120h12m-6-6v12M163 207h12m-6-6v12M272 207h12m-6-6v12"/><circle cx="169" cy="120" r="4"/><circle cx="278" cy="120" r="4"/><circle cx="169" cy="207" r="4"/><circle cx="278" cy="207" r="4"/></g>
+              <g fill="#edf5f8" stroke="none" font-size="10" font-family="system-ui,sans-serif"><text x="185" y="164">Layout</text><text x="185" y="178">footprint</text></g>
+            </g>
+            <g class="commercial diagram-layer" fill="none" stroke="#dbe6ee" stroke-width="1.3" opacity=".35">
+              <path class="trace" pathLength="1" d="M314 113h45v72h-45zM319 123h35m-35 13h35m-35 13h35m-35 13h23" stroke-linejoin="round"/>
+              <text x="320" y="105" fill="#dbe6ee" stroke="none" font-size="9" font-family="system-ui,sans-serif">Record</text>
+            </g><path d="M394 38v31m-11-16h22M394 38l-4 9h8Z" stroke="#adc1d3" fill="none"/><text x="391" y="31" fill="#adc1d3" font-size="9" font-family="system-ui,sans-serif">N</text>
+          </svg>
+          <p class="visual-foot">Illustrative site diagram · not a survey or actual property plan</p>
+        </div>
+        <div class="explorer-control" id="project-explorer">
+          <div class="project-tabs" aria-label="Project types">
+            <button type="button" id="tab-boundary" data-project="boundary">Property boundaries</button>
+            <button type="button" id="tab-terrain" data-project="terrain">Design &amp; site planning</button>
+            <button type="button" id="tab-layout" data-project="layout">Construction layout</button>
+            <button type="button" id="tab-commercial" data-project="commercial">Commercial property</button>
+          </div>
+          <article class="project-panel" id="panel-boundary">
+            <p class="tag">For property owners</p>
+            <h3>Understand where the property lines are.</h3>
+            <p>Boundary surveying helps identify and document property lines and corners. It can be a useful starting point when planning a fence, addition or property-related transaction.</p>
+            <p><strong>Have ready:</strong> the property address or parcel number, what you're planning, existing survey records if available, and any specific boundary questions.</p>
+            <p class="ask"><strong>Ask Polaris about:</strong> boundary survey scope, parcel corners or limits, and existing survey records.</p>
+            <a class="project-cta" href="#contact">Ask about your property →</a>
+          </article>
+          <article class="project-panel" id="panel-terrain">
+            <p class="tag">For engineers &amp; designers</p>
+            <h3>Know the terrain before the design.</h3>
+            <p>Topographic surveying typically documents elevations and existing site features, helping designers understand the land's shape and conditions before planning.</p>
+            <p><strong>Have ready:</strong> the site location, project concept, limits of the area, available plans and the information your design team needs.</p>
+            <p class="ask"><strong>Ask Polaris about:</strong> topographic survey questions and what site information is appropriate for your project.</p>
+            <a class="project-cta" href="#contact">Discuss your site plan →</a>
+          </article>
+          <article class="project-panel" id="panel-layout">
+            <p class="tag">For contractors &amp; project teams</p>
+            <h3>Translate plans into field reference points.</h3>
+            <p>Construction surveying helps establish reference locations and elevations so project teams can relate planned work to the actual site. The appropriate layout requirements depend on the project.</p>
+            <p><strong>Have ready:</strong> current design plans, location, scope, construction schedule and the layout or verification needs you want to discuss.</p>
+            <p class="ask"><strong>Ask Polaris about:</strong> construction staking, layout, control or verification requirements appropriate to your site and schedule.</p>
+            <a class="project-cta" href="#contact">Discuss construction surveying →</a>
+          </article>
+          <article class="project-panel" id="panel-commercial">
+            <p class="tag">For commercial property &amp; development</p>
+            <h3>Site information for your next transaction or development.</h3>
+            <p>An ALTA/NSPS Land Title Survey can document property boundaries and other specified site information for a transaction. Subdivision and platting questions involve how land is divided or recorded for a proposed development.</p>
+            <p><strong>Have ready:</strong> the address or parcel, title or project requirements, proposed scope, existing records and any survey deliverable requested by your project team.</p>
+            <p class="ask"><strong>Ask Polaris about:</strong> ALTA/NSPS survey scope, subdivision or platting questions, and current availability for your project.</p>
+            <a class="project-cta" href="#contact">Discuss your commercial project →</a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section audience" id="who-we-help" aria-labelledby="audience-heading">
     <div class="wrap">
-      <div class="headingrow">
+      <div class="headingrow motion-reveal">
         <div><p class="kicker">Who we help</p><h2 id="audience-heading">The right starting point for your work.</h2></div>
         <p>Whether you're coordinating construction or gathering information about your property, start by describing your project.</p>
       </div>
       <div class="audience-grid">
-        <article class="audience-item"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 25h22M6 25v-9l8-5 10 5v9M14 11V4l11 6H14M10 25v-5h8v5"/></svg><h3>Contractors</h3><p>Share the project location, construction scope and anticipated schedule.</p></article>
-        <article class="audience-item"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="20" height="20" rx="1"/><path d="M5 12h20M12 12v13M18 5v7M16 17h5v5h-5z"/></svg><h3>Engineers</h3><p>Describe the site, intended survey deliverables and available plans.</p></article>
-        <article class="audience-item"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 14 12-9 12 9M6 13v12h18V13M12 25v-8h6v8M4 25h22"/></svg><h3>Property owners</h3><p>Let us know the property's location and the questions you want to address.</p></article>
+        <article class="audience-item motion-reveal"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 25h22M6 25v-9l8-5 10 5v9M14 11V4l11 6H14M10 25v-5h8v5"/></svg><h3>Contractors</h3><p>Share the project location, construction scope and anticipated schedule.</p></article>
+        <article class="audience-item motion-reveal" style="--delay:.09s"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="20" height="20" rx="1"/><path d="M5 12h20M12 12v13M18 5v7M16 17h5v5h-5z"/></svg><h3>Engineers</h3><p>Describe the site, intended survey deliverables and available plans.</p></article>
+        <article class="audience-item motion-reveal" style="--delay:.18s"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 14 12-9 12 9M6 13v12h18V13M12 25v-8h6v8M4 25h22"/></svg><h3>Property owners</h3><p>Let us know the property's location and the questions you want to address.</p></article>
       </div>
     </div>
   </section>
   <section class="section prepare" id="prepare" aria-labelledby="prepare-heading">
-    <div class="wrap prepare-layout">
+    <div class="wrap prepare-layout motion-reveal">
       <div class="prepare-copy"><p class="kicker">Before reaching out</p><h2 id="prepare-heading">Arrive with the essentials.</h2><p>Have these four details handy when you contact Polaris. Start with what you know.</p></div>
       <ul class="checklist">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m7.5 12 3 3 6-6"/></svg><span><strong>Survey type</strong><span>Land or construction surveying.</span></span></li>
@@ -364,6 +507,19 @@ p{margin-bottom:0}
       </ul>
     </div>
   </section>
+  
+  <section class="section faq" id="faq" aria-labelledby="faq-heading">
+    <div class="wrap faq-layout">
+      <div class="faq-copy motion-reveal"><p class="kicker">Good questions</p><h2 id="faq-heading">Before you call.</h2><p>A few quick answers to help you start a useful conversation with the office.</p></div>
+      <div class="faq-list motion-reveal">
+        <details><summary>Not sure which survey you need?</summary><p>Start by telling Polaris what you're planning and where the site is. The purpose of the survey, the intended use of the information and the project requirements help determine the appropriate scope.</p></details>
+        <details><summary>What information should I have ready?</summary><p>Bring the property address or parcel number, a short description of the project, your desired timing and any available plans or previous survey records. Start with what you know.</p></details>
+        <details><summary>Do you serve my area?</summary><p>Polaris provides land and construction surveying across Colorado Springs, Denver and Pueblo. Contact the office to discuss your specific location and project.</p></details>
+        <details><summary>How do I get an estimate?</summary><p>Call or email the office with your location, scope and target date. Survey cost, schedule and deliverables depend on the project requirements and site, so confirm the details directly with Polaris.</p></details>
+      </div>
+    </div>
+  </section>
+
   <section class="contact" id="contact" aria-labelledby="contact-heading">
     <svg class="contact-contour" viewBox="0 0 500 500" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><g transform="rotate(18 250 250)"><ellipse cx="280" cy="235" rx="45" ry="36"/><ellipse cx="280" cy="235" rx="64" ry="50"/><ellipse cx="280" cy="235" rx="85" ry="66"/><ellipse cx="280" cy="235" rx="110" ry="84"/><ellipse cx="280" cy="235" rx="141" ry="107"/><ellipse cx="280" cy="235" rx="176" ry="134"/><ellipse cx="280" cy="235" rx="217" ry="165"/><ellipse cx="280" cy="235" rx="263" ry="199"/></g></svg>
     <div class="wrap">
@@ -377,9 +533,51 @@ p{margin-bottom:0}
   </section>
 </main>
 <footer class="footer">
-  <div class="wrap footer-layout"><span class="footer-brand">Polaris Surveying</span><div class="footer-links"><a href="#services">Services</a><a href="#who-we-help">Who we help</a><a href="#contact">Contact</a></div><span>Land &amp; construction surveying · Colorado</span></div>
+  <div class="wrap footer-layout"><span class="footer-brand">Polaris Surveying</span><div class="footer-links"><a href="#services">Services</a><a href="#who-we-help">Who we help</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div><span>Land &amp; construction surveying · Colorado</span></div>
 </footer>
-<script>document.querySelectorAll('.mobile-links a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('.mobile-nav').open=false;});});</script>
+
+<script>
+(function(){
+  'use strict';
+  document.querySelectorAll('.mobile-links a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('.mobile-nav').open=false;});});
+  var explorer=document.getElementById('project-explorer'), visual=document.querySelector('.explore-visual');
+  if(explorer&&visual){
+    var tabs=Array.from(explorer.querySelectorAll('.project-tabs button')), list=explorer.querySelector('.project-tabs');
+    var panels=tabs.map(function(t){return document.getElementById('panel-'+t.dataset.project);});
+    if(tabs.length&&panels.every(Boolean)){
+      function select(i,focus){
+        tabs.forEach(function(t,j){t.setAttribute('aria-selected',String(i===j));t.tabIndex=i===j?0:-1;panels[j].hidden=j!==i;});
+        visual.dataset.active=tabs[i].dataset.project;
+        if(focus) tabs[i].focus();
+      }
+      list.setAttribute('role','tablist');
+      tabs.forEach(function(t,i){
+        t.setAttribute('role','tab');t.setAttribute('aria-controls',panels[i].id);
+        panels[i].setAttribute('role','tabpanel');panels[i].setAttribute('aria-labelledby',t.id);panels[i].tabIndex=0;
+        t.addEventListener('click',function(){select(i,false);});
+        t.addEventListener('keydown',function(e){
+          var next=null;
+          if(e.key==='ArrowRight')next=(i+1)%tabs.length;
+          if(e.key==='ArrowLeft')next=(i+tabs.length-1)%tabs.length;
+          if(e.key==='Home')next=0;
+          if(e.key==='End')next=tabs.length-1;
+          if(next!==null){e.preventDefault();select(next,true);}
+        });
+      });
+      select(0,false);
+      explorer.classList.add('enhanced');
+    }
+  }
+  if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var observer=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('in-view');observer.unobserve(entry.target);}});
+    },{threshold:.12});
+    document.documentElement.classList.add('motion-ready');
+    document.querySelectorAll('.motion-reveal').forEach(function(e){observer.observe(e);});
+  }
+})();
+</script>
+
 </body>
 </html>
 
