@@ -26,7 +26,7 @@ p{margin-bottom:0}
 .wrap{max-width:var(--max);margin:auto;padding-inline:var(--gutter)}
 .skip{position:absolute;left:1rem;top:1rem;transform:translateY(-200%);z-index:100;background:white;padding:1rem}
 .skip:focus{transform:translateY(0)}
-.preview{background:#e2e9e3;color:#374e48;font-size:.75rem;text-align:center;font-weight:650;letter-spacing:.065em;text-transform:uppercase;padding:.34rem .8rem}
+.footer .review-notice{display:block;font-size:.78rem;color:#556961;line-height:1.4;margin-top:.35rem}
 .top{background:#fff;border-bottom:1px solid var(--line)}
 .header{min-height:112px;display:flex;align-items:center;justify-content:space-between;gap:2rem}
 .brand{flex:0 0 auto;max-width:min(34vw,225px);display:block;line-height:0;text-decoration:none}
@@ -251,7 +251,6 @@ p{margin-bottom:0}
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
-<div class="preview">Unofficial website preview</div>
 <header class="top" id="top">
   <div class="header wrap">
     <a class="brand" href="#top" aria-label="Polaris Surveying home"><img width="237" height="100" alt="Polaris Surveying, Inc. legacy logo" src="data:image/jpeg;base64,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"></a>
@@ -276,7 +275,7 @@ p{margin-bottom:0}
           <a class="btn ghost" href="tel:+17194480844"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 8.8 8 6.7 10c1.7 3.2 4.1 5.6 7.3 7.2l2-2.1 4.5 2.8c.5.3.6.8.4 1.3-.7 1.5-2.1 2.4-3.7 2C9 19.1 4.9 15 2.8 6.8c-.4-1.6.5-3 2-3.7.5-.2.9-.1 1.2.4z"/></svg>Call Polaris</a>
         </div>
       </div>
-      <div class="hero-art" role="img" aria-label="Original illustration of a surveying instrument in a mountainous Colorado-inspired terrain, with technical contour lines.">
+      <div class="hero-art" role="img" aria-label="Illustration of a surveying instrument in a Colorado mountain landscape with contour lines.">
         <svg viewBox="0 0 760 720" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="sky" x1="0" x2="0.95" y1="0" y2="1"><stop stop-color="#234e5b"/><stop offset=".73" stop-color="#102f3d"/><stop offset="1" stop-color="#183c48"/></linearGradient>
@@ -380,7 +379,7 @@ p{margin-bottom:0}
       </div>
       <div class="service-grid">
         <article class="service motion-reveal">
-          <div><h3>Land surveying</h3><p>Understand property lines, corners and site features for planning and property-related questions. Ask Polaris about the survey scope that fits your project.</p><a href="#project-types">Explore land surveying questions</a></div>
+          <div><h3>Land surveying</h3><p>Understand property lines, corners and existing site features to help plan your next project. Our office can help you identify the right survey scope.</p><a href="#project-types">Explore land surveying</a></div>
           <svg viewBox="0 0 178 155" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
             <g opacity=".23" stroke-dasharray="2 3"><path d="M0 40h178M0 80h178M0 120h178M30 0v155M70 0v155M110 0v155M150 0v155"/></g>
             <path d="m23 42 70-24 67 43-18 65-74 16-47-49z" fill="#cbdacf" fill-opacity=".52"/>
@@ -390,7 +389,7 @@ p{margin-bottom:0}
           </svg>
         </article>
         <article class="service motion-reveal" style="--delay:.12s">
-          <div><h3>Construction surveying</h3><p>Connect project plans to the physical site with surveying information appropriate to your construction scope and schedule.</p><a href="#project-types">Explore construction surveying questions</a></div>
+          <div><h3>Construction surveying</h3><p>Connect project plans to the physical site with surveying information appropriate to your construction scope and schedule.</p><a href="#project-types">Explore construction surveying</a></div>
           <svg viewBox="0 0 178 155" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
             <g opacity=".26" stroke-dasharray="3 3"><path d="M9 65 90 20l76 43-81 46zM9 86l76 44 81-45M9 107l76 44 81-45"/><path d="M30 53 106 98M50 42l76 45M70 31l76 45M29 77l82-45M48 89l82-46M66 99l83-45"/></g>
             <path d="m46 67 50-28 37 22v37l-51 31-36-24z" fill="#d4e0d5" fill-opacity=".53"/><path d="m46 67 36 23 51-29M82 90v39M62 58l37 23v36M46 85l36 24 51-30M83 26v14m-8-7h16" stroke-width="1.35"/>
@@ -405,12 +404,12 @@ p{margin-bottom:0}
     <div class="wrap">
       <div class="headingrow motion-reveal">
         <div><p class="kicker">Find your starting point</p><h2 id="project-heading">What are you planning?</h2></div>
-        <p>These are common reasons to consult a surveyor. Choose the starting point that fits your project, then contact Polaris to confirm the scope and availability for your site.</p>
+        <p>Explore common surveying needs and find the right starting point for your project. Contact Polaris to confirm the scope and availability for your site.</p>
       </div>
       <div class="explorer-layout motion-reveal">
         <div class="explore-visual" data-active="boundary">
           <div class="visual-header"><span>From points to plans</span><span>Surveying explained</span></div>
-          <svg class="plot" viewBox="0 0 440 326" role="img" aria-label="Illustration of a property perimeter, elevation contours and a proposed building footprint; not a survey or real property plan.">
+          <svg class="plot" viewBox="0 0 440 326" role="img" aria-label="Illustrative diagram showing property boundaries, elevation contours and a proposed building footprint.">
             <defs><pattern id="plot-grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#8ba9bd" stroke-opacity=".16" stroke-width=".7"/></pattern></defs>
             <rect x="12" y="12" width="416" height="302" rx="1" fill="url(#plot-grid)" stroke="#526f8c" stroke-width="1"/>
             <g class="terrain diagram-layer" fill="none" stroke="#9ab9be" stroke-width="1.6">
@@ -437,7 +436,7 @@ p{margin-bottom:0}
               <text x="320" y="105" fill="#dbe6ee" stroke="none" font-size="9" font-family="system-ui,sans-serif">Record</text>
             </g><path d="M394 38v31m-11-16h22M394 38l-4 9h8Z" stroke="#adc1d3" fill="none"/><text x="391" y="31" fill="#adc1d3" font-size="9" font-family="system-ui,sans-serif">N</text>
           </svg>
-          <p class="visual-foot">Illustrative site diagram · not a survey or actual property plan</p>
+          <p class="visual-foot">Surveying illustration</p>
         </div>
         <div class="explorer-control" id="project-explorer">
           <div class="project-tabs" aria-label="Project types">
@@ -459,7 +458,7 @@ p{margin-bottom:0}
             <h3>Know the terrain before the design.</h3>
             <p>Topographic surveying typically documents elevations and existing site features, helping designers understand the land's shape and conditions before planning.</p>
             <p><strong>Have ready:</strong> the site location, project concept, limits of the area, available plans and the information your design team needs.</p>
-            <p class="ask"><strong>Ask Polaris about:</strong> topographic survey questions and what site information is appropriate for your project.</p>
+            <p class="ask"><strong>Ask Polaris about:</strong> topographic survey scope, elevations and existing site features.</p>
             <a class="project-cta" href="#contact">Discuss your site plan →</a>
           </article>
           <article class="project-panel" id="panel-layout">
@@ -475,7 +474,7 @@ p{margin-bottom:0}
             <h3>Site information for your next transaction or development.</h3>
             <p>An ALTA/NSPS Land Title Survey can document property boundaries and other specified site information for a transaction. Subdivision and platting questions involve how land is divided or recorded for a proposed development.</p>
             <p><strong>Have ready:</strong> the address or parcel, title or project requirements, proposed scope, existing records and any survey deliverable requested by your project team.</p>
-            <p class="ask"><strong>Ask Polaris about:</strong> ALTA/NSPS survey scope, subdivision or platting questions, and current availability for your project.</p>
+            <p class="ask"><strong>Ask Polaris about:</strong> ALTA/NSPS survey scope, subdivision and platting inquiries, and availability for your project.</p>
             <a class="project-cta" href="#contact">Discuss your commercial project →</a>
           </article>
         </div>
@@ -510,12 +509,12 @@ p{margin-bottom:0}
   
   <section class="section faq" id="faq" aria-labelledby="faq-heading">
     <div class="wrap faq-layout">
-      <div class="faq-copy motion-reveal"><p class="kicker">Good questions</p><h2 id="faq-heading">Before you call.</h2><p>A few quick answers to help you start a useful conversation with the office.</p></div>
+      <div class="faq-copy motion-reveal"><p class="kicker">Good questions</p><h2 id="faq-heading">Before you call.</h2><p>Find answers to common project questions before reaching out.</p></div>
       <div class="faq-list motion-reveal">
         <details><summary>Not sure which survey you need?</summary><p>Start by telling Polaris what you're planning and where the site is. The purpose of the survey, the intended use of the information and the project requirements help determine the appropriate scope.</p></details>
         <details><summary>What information should I have ready?</summary><p>Bring the property address or parcel number, a short description of the project, your desired timing and any available plans or previous survey records. Start with what you know.</p></details>
         <details><summary>Do you serve my area?</summary><p>Polaris provides land and construction surveying across Colorado Springs, Denver and Pueblo. Contact the office to discuss your specific location and project.</p></details>
-        <details><summary>How do I get an estimate?</summary><p>Call or email the office with your location, scope and target date. Survey cost, schedule and deliverables depend on the project requirements and site, so confirm the details directly with Polaris.</p></details>
+        <details><summary>How do I get an estimate?</summary><p>Call or email the office with your location, scope and target date. Cost, timing and deliverables depend on the site and project requirements. Our office can discuss the details with you.</p></details>
       </div>
     </div>
   </section>
@@ -533,7 +532,7 @@ p{margin-bottom:0}
   </section>
 </main>
 <footer class="footer">
-  <div class="wrap footer-layout"><span class="footer-brand">Polaris Surveying</span><div class="footer-links"><a href="#services">Services</a><a href="#who-we-help">Who we help</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div><span>Land &amp; construction surveying · Colorado</span></div>
+  <div class="wrap footer-layout"><span class="footer-brand">Polaris Surveying</span><div class="footer-links"><a href="#services">Services</a><a href="#who-we-help">Who we help</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div><span>Land &amp; construction surveying · Colorado<small class="review-notice">Unofficial website preview</small></span></div>
 </footer>
 
 <script>
